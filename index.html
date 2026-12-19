@@ -5,41 +5,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#a9dcf7">
-<title>WOOHOOOO! 6.2 - My Little World</title>
+<title>WOOHOOOO! 6.3 - My Little World</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#a9dcf7;color:#51445f}
-button{border:0;border-radius:14px;padding:10px 13px;background:white;color:#51445f;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #ddd3e5}
+body{
+ margin:0;overflow:hidden;
+ font-family:Arial,sans-serif;
+ background:#a9dcf7;color:#51445f;
+ touch-action:none;
+}
+button{
+ border:0;border-radius:14px;
+ padding:10px 13px;
+ background:white;color:#51445f;
+ font-weight:bold;cursor:pointer;
+ box-shadow:0 3px 0 #ddd3e5;
+}
 button:active{transform:translateY(2px);box-shadow:none}
-#world{position:fixed;inset:0;width:100%;height:100%;display:block}
-#topbar{position:fixed;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;z-index:5;pointer-events:none}
-.panel{background:#ffffffed;border:2px solid white;border-radius:17px;padding:9px 11px;box-shadow:0 4px 15px #46546a25;pointer-events:auto}
+button:disabled{opacity:.5}
+#world{position:fixed;inset:0;width:100%;height:100%}
+
+#topbar{
+ position:fixed;top:9px;left:9px;right:9px;
+ display:flex;justify-content:space-between;
+ align-items:flex-start;gap:6px;z-index:5;
+ pointer-events:none;
+}
+.panel{
+ background:#ffffffed;border:2px solid white;
+ border-radius:17px;padding:9px 11px;
+ box-shadow:0 4px 15px #46546a25;
+ pointer-events:auto;
+}
 #brand{font-size:17px;font-weight:900;color:#e77da7}
 #stats{font-size:11px;margin-top:5px}
-#actions{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;max-width:72%;pointer-events:auto}
+#actions{
+ display:flex;gap:5px;justify-content:flex-end;
+ flex-wrap:wrap;max-width:72%;pointer-events:auto;
+}
 #actions button{font-size:11px;padding:8px}
-#hint{position:fixed;top:88px;left:50%;transform:translateX(-50%);background:#51445fee;color:white;padding:9px 15px;border-radius:20px;font-size:12px;z-index:4;white-space:nowrap;max-width:95%;overflow:hidden}
-#bottom{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px;justify-content:center;flex-wrap:wrap;width:96%;z-index:5}
+
+#hint{
+ position:fixed;top:88px;left:50%;
+ transform:translateX(-50%);
+ background:#51445fee;color:white;
+ padding:9px 15px;border-radius:20px;
+ font-size:12px;z-index:4;
+ white-space:nowrap;max-width:95%;
+ overflow:hidden;
+}
+
+#bottom{
+ position:fixed;bottom:12px;left:50%;
+ transform:translateX(-50%);
+ display:flex;gap:7px;justify-content:center;
+ flex-wrap:wrap;width:96%;z-index:5;
+}
 #bottom button{font-size:11px}
-#joystick{position:fixed;bottom:100px;left:18px;width:112px;height:112px;border:2px solid white;border-radius:50%;background:#ffffff75;z-index:5;touch-action:none}
-#stick{position:absolute;width:44px;height:44px;left:32px;top:32px;border:3px solid white;border-radius:50%;background:#ed91b5}
-#jump{position:fixed;bottom:112px;right:20px;border-radius:50%;width:65px;height:65px;background:#ffe18a;z-index:5}
-#dialog{display:none;position:fixed;inset:0;background:#29304488;backdrop-filter:blur(4px);z-index:20;align-items:center;justify-content:center;padding:13px}
+
+#joystick{
+ position:fixed;bottom:100px;left:18px;
+ width:112px;height:112px;
+ border:2px solid white;border-radius:50%;
+ background:#ffffff75;z-index:5;
+ touch-action:none;
+}
+#stick{
+ position:absolute;width:44px;height:44px;
+ left:32px;top:32px;
+ border:3px solid white;border-radius:50%;
+ background:#ed91b5;
+}
+#jump{
+ position:fixed;bottom:112px;right:20px;
+ border-radius:50%;width:65px;height:65px;
+ background:#ffe18a;z-index:5;
+}
+
+#dialog{
+ display:none;position:fixed;inset:0;
+ background:#29304488;backdrop-filter:blur(4px);
+ z-index:20;align-items:center;justify-content:center;
+ padding:13px;
+}
 #dialog.open{display:flex}
-.modal{width:min(470px,96vw);max-height:82vh;overflow:auto;background:white;border-radius:24px;padding:18px;box-shadow:0 15px 55px #2224}
-#dialogHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal{
+ width:min(470px,96vw);max-height:82vh;
+ overflow:auto;background:white;
+ border-radius:24px;padding:18px;
+ box-shadow:0 15px 55px #2224;
+}
+#dialogHead{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:12px;
+}
 #dialogTitle{font-size:21px;color:#df78a1;margin:0}
-#close{border-radius:50%;width:34px;height:34px;padding:0;background:#f5edf7;box-shadow:none}
-.option{background:#f8f3fa;border-radius:13px;padding:11px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+#close{
+ border-radius:50%;width:34px;height:34px;
+ padding:0;background:#f5edf7;box-shadow:none;
+}
+.option{
+ background:#f8f3fa;border-radius:13px;
+ padding:11px;margin:8px 0;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:8px;
+ font-size:13px;
+}
 .option small{color:#81748a;line-height:1.5}
-.quizChoice{display:block;width:100%;text-align:left;margin:8px 0;background:#fff0f6}
-#toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#51445f;color:white;border-radius:20px;padding:11px 18px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;font-size:13px}
+.quizChoice{
+ display:block;width:100%;text-align:left;
+ margin:8px 0;background:#fff0f6;
+}
+#toast{
+ position:fixed;bottom:82px;left:50%;
+ transform:translateX(-50%);
+ background:#51445f;color:white;
+ border-radius:20px;padding:11px 18px;
+ z-index:30;opacity:0;transition:opacity .2s;
+ pointer-events:none;text-align:center;font-size:13px;
+}
 #toast.show{opacity:1}
-#loading{position:fixed;inset:0;background:linear-gradient(140deg,#a9dcf7,#fce4f0,#fff0cf);display:flex;align-items:center;justify-content:center;z-index:100;text-align:center}
-.loadcard{background:white;border-radius:25px;padding:30px;width:min(350px,90vw);box-shadow:0 12px 35px #0002}
-.loadlogo{font-size:48px}
-#progress{height:11px;background:#eee;border-radius:20px;margin:20px 0 8px;overflow:hidden}
-#progress span{display:block;width:0;height:100%;background:#f18db6;transition:width .2s}
+
 @media(max-width:560px){
  #brand{font-size:14px}
  #actions{max-width:73%;gap:4px}
@@ -50,25 +137,21 @@ button:active{transform:translateY(2px);box-shadow:none}
 }
 </style>
 </head>
+
 <body>
 
 <canvas id="world"></canvas>
 
-<div id="loading">
- <div class="loadcard">
-  <div class="loadlogo">🌈🏡🚆</div>
-  <h2 style="color:#e77da7;margin:8px">WOOHOOOO!</h2>
-  <p>Getting your little world ready...</p>
-  <div id="progress"><span></span></div>
-  <small id="loadtext">Preparing characters...</small>
- </div>
-</div>
-
 <div id="topbar">
  <div class="panel">
-  <div id="brand">🌈 WOOHOOOO! 6.2</div>
-  <div id="stats">⭐ <b id="stars">0</b>　💳 <b id="credits">100</b>　🔥 <b id="streak">0</b></div>
+  <div id="brand">🌈 WOOHOOOO! 6.3</div>
+  <div id="stats">
+   ⭐ <b id="stars">0</b>
+   💳 <b id="credits">100</b>
+   🔥 <b id="streak">0</b>
+  </div>
  </div>
+
  <div id="actions">
   <button onclick="openPanel('map')">🗺️ Map</button>
   <button onclick="openPanel('travel')">🚆 Travel</button>
@@ -78,7 +161,7 @@ button:active{transform:translateY(2px);box-shadow:none}
  </div>
 </div>
 
-<div id="hint">Welcome! Use WASD, arrow keys or the joystick to walk.</div>
+<div id="hint">Welcome! Walk around using your keyboard or joystick.</div>
 
 <div id="bottom">
  <button onclick="interact()">✨ Interact</button>
@@ -87,8 +170,12 @@ button:active{transform:translateY(2px);box-shadow:none}
  <button onclick="goHome()">🏠 Go Home</button>
 </div>
 
-<div id="joystick"><div id="stick"></div></div>
+<div id="joystick">
+ <div id="stick"></div>
+</div>
+
 <button id="jump" onclick="jump()">⬆️</button>
+
 <div id="toast"></div>
 
 <div id="dialog" onclick="if(event.target===this)closePanel()">
@@ -102,10 +189,10 @@ button:active{transform:translateY(2px);box-shadow:none}
 </div>
 
 <script>
-/* =================================
-   WOOHOOOO 6.2
-   No external libraries required
-================================= */
+/* ==================================
+   WOOHOOOO 6.3
+   COMPLETE PLAYABLE VERSION
+================================== */
 
 const canvas=document.getElementById('world');
 const ctx=canvas.getContext('2d');
@@ -113,37 +200,42 @@ const ctx=canvas.getContext('2d');
 let W=innerWidth,H=innerHeight,DPR=1;
 
 function resize(){
- W=innerWidth;H=innerHeight;
- DPR=Math.min(devicePixelRatio||1,2);
- canvas.width=W*DPR;
- canvas.height=H*DPR;
+ W=innerWidth;
+ H=innerHeight;
+ DPR=Math.min(window.devicePixelRatio||1,2);
+
+ canvas.width=Math.floor(W*DPR);
+ canvas.height=Math.floor(H*DPR);
  canvas.style.width=W+'px';
  canvas.style.height=H+'px';
+
  ctx.setTransform(DPR,0,0,DPR,0,0);
 }
-resize();
 window.addEventListener('resize',resize);
+resize();
 
-/* SAVE */
+/* SAVE SYSTEM */
 
-const KEY='woohoooo_62_save';
+const KEY='woohoooo_63_save';
 let old={};
 
-try{old=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+try{
+ old=JSON.parse(localStorage.getItem(KEY)||'{}')||{};
+}catch(e){old={};}
 
 const data={
- stars:old.stars||0,
- credits:old.credits??100,
+ stars:Number(old.stars)||0,
+ credits:Number(old.credits??100),
  visited:new Set(old.visited||[]),
- learned:old.learned||0,
+ learned:Number(old.learned)||0,
  completed:old.completed||[],
  claimed:old.claimed||[],
- daily:old.daily||{lastClaim:'',streak:0},
+ daily:old.daily||{lastClaim:'',streak:0}
 };
 
-let player={
- x:old.x||0,
- y:old.y||0,
+const player={
+ x:Number(old.x)||0,
+ y:Number(old.y)||70,
  facing:0,
  moving:false,
  jumping:0,
@@ -152,15 +244,17 @@ let player={
 
 function save(){
  try{
- localStorage.setItem(KEY,JSON.stringify({
-  stars:data.stars,credits:data.credits,
-  visited:[...data.visited],
-  learned:data.learned,
-  completed:data.completed,
-  claimed:data.claimed,
-  daily:data.daily,
-  x:player.x,y:player.y
- }));
+  localStorage.setItem(KEY,JSON.stringify({
+   stars:data.stars,
+   credits:data.credits,
+   visited:[...data.visited],
+   learned:data.learned,
+   completed:data.completed,
+   claimed:data.claimed,
+   daily:data.daily,
+   x:player.x,
+   y:player.y
+  }));
  }catch(e){}
 }
 
@@ -170,52 +264,84 @@ function stats(){
  document.getElementById('streak').textContent=data.daily.streak||0;
 }
 
-function toast(msg){
+let toastTimer;
+
+function toast(message){
  const el=document.getElementById('toast');
- el.textContent=msg;
+ el.textContent=message;
  el.classList.add('show');
- clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>el.classList.remove('show'),2300);
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('show'),2300);
 }
 
-/* WORLD */
+/* WORLD LOCATIONS */
 
 const places=[
  {name:'My Home',x:0,y:0,color:'#ffbad2',emoji:'🏡',desc:'Your cosy family home.'},
- {name:'HDB Neighbourhood',x:220,y:-120,color:'#f4ce8b',emoji:'🏢',desc:'Explore Singapore neighbourhood life.'},
- {name:'MRT Station',x:-220,y:-120,color:'#91d4ec',emoji:'🚉',desc:'Start your train journey.'},
- {name:'Marina Bay Sands',x:460,y:-220,color:'#91bde9',emoji:'🏙️',desc:'Discover Singapore waterfront.'},
- {name:'Gardens by the Bay',x:570,y:0,color:'#84c99b',emoji:'🌳',desc:'Explore the famous Supertrees.'},
- {name:'Jewel Changi',x:220,y:250,color:'#f0b5d0',emoji:'💧',desc:'Find the indoor waterfall.'},
- {name:'Bugis & Haji Lane',x:-460,y:100,color:'#f2bf8a',emoji:'🎨',desc:'Colourful streets and shops.'},
- {name:'Sentosa',x:-550,y:-260,color:'#9bd6b5',emoji:'🏝️',desc:'Enjoy a sunny island adventure.'},
- {name:'Woodlands North',x:-550,y:350,color:'#9bc8e9',emoji:'🚉',desc:'Singapore terminal of the RTS Link.'},
- {name:'Bukit Chagar',x:650,y:380,color:'#83c9e9',emoji:'🚉',desc:'Johor Bahru terminal of the RTS Link.'},
- {name:'JB City Square',x:820,y:170,color:'#ffca8e',emoji:'🛍️',desc:'Shopping and city life in Johor Bahru.'},
- {name:'LEGOLAND Malaysia',x:980,y:520,color:'#9ed58e',emoji:'🎢',desc:'A family theme park adventure.'}
+ {name:'HDB Neighbourhood',x:250,y:-100,color:'#f4ce8b',emoji:'🏢',desc:'Discover Singapore neighbourhood life.'},
+ {name:'MRT Station',x:-250,y:-120,color:'#91d4ec',emoji:'🚉',desc:'Your gateway to Singapore.'},
+ {name:'Marina Bay Sands',x:500,y:-220,color:'#91bde9',emoji:'🏙️',desc:'Discover Singapore waterfront.'},
+ {name:'Gardens by the Bay',x:650,y:20,color:'#84c99b',emoji:'🌳',desc:'Explore the famous Supertrees.'},
+ {name:'Jewel Changi',x:250,y:300,color:'#f0b5d0',emoji:'💧',desc:'Find the indoor waterfall.'},
+ {name:'Bugis & Haji Lane',x:-480,y:100,color:'#f2bf8a',emoji:'🎨',desc:'Colourful streets and shops.'},
+ {name:'Sentosa',x:-600,y:-280,color:'#9bd6b5',emoji:'🏝️',desc:'Enjoy a sunny island adventure.'},
+ {name:'Woodlands North',x:-600,y:380,color:'#9bc8e9',emoji:'🚉',desc:'Singapore terminal of the RTS Link.'},
+ {name:'Bukit Chagar',x:650,y:400,color:'#83c9e9',emoji:'🚉',desc:'Johor Bahru terminal of the RTS Link.'},
+ {name:'JB City Square',x:850,y:180,color:'#ffca8e',emoji:'🛍️',desc:'Shopping and city life in Johor Bahru.'},
+ {name:'LEGOLAND Malaysia',x:1050,y:550,color:'#9ed58e',emoji:'🎢',desc:'A family theme park adventure.'}
 ];
 
-const roads=[
- [[-1000,0],[1200,0]],
- [[0,-750],[0,750]],
- [[-700,-120],[1000,-120]],
- [[-600,350],[1000,350]],
- [[-460,-500],[-460,600]],
- [[650,-500],[650,650]],
-];
+/* DRAWING HELPERS */
 
 function roundRect(x,y,w,h,r,color){
  ctx.fillStyle=color;
  ctx.beginPath();
- ctx.roundRect(x,y,w,h,r);
+ r=Math.max(0,Math.min(r,w/2,h/2));
+
+ ctx.moveTo(x+r,y);
+ ctx.lineTo(x+w-r,y);
+ ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ ctx.lineTo(x+w,y+h-r);
+ ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ ctx.lineTo(x+r,y+h);
+ ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+ ctx.lineTo(x,y+r);
+ ctx.quadraticCurveTo(x,y,x+r,y);
+ ctx.closePath();
+ ctx.fill();
+}
+
+function drawTree(x,y){
+ ctx.fillStyle='#986b4d';
+ ctx.fillRect(x-5,y,10,28);
+
+ ctx.fillStyle='#4eae70';
+ ctx.beginPath();
+ ctx.arc(x,y,22,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle='#79c984';
+ ctx.beginPath();
+ ctx.arc(x-8,y-7,11,0,Math.PI*2);
  ctx.fill();
 }
 
 function drawRoads(){
+ const roads=[
+  [[-1100,0],[1200,0]],
+  [[0,-750],[0,750]],
+  [[-700,-120],[1000,-120]],
+  [[-600,350],[1100,350]],
+  [[-480,-500],[-480,600]],
+  [[650,-500],[650,650]]
+ ];
+
  ctx.lineCap='round';
+
  for(const road of roads){
   const [a,b]=road;
-  ctx.strokeStyle='#687785';
+
+  ctx.strokeStyle='#74838d';
   ctx.lineWidth=58;
   ctx.beginPath();
   ctx.moveTo(a[0],a[1]);
@@ -233,228 +359,220 @@ function drawRoads(){
  }
 }
 
-function drawTree(x,y){
- ctx.fillStyle='#986b4d';
- ctx.fillRect(x-5,y,10,28);
- ctx.fillStyle='#4eae70';
- ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#79c984';
- ctx.beginPath();ctx.arc(x-8,y-7,11,0,Math.PI*2);ctx.fill();
-}
-
 function drawBuilding(p){
  const x=p.x,y=p.y;
- const width=p.name==='My Home'?110:100;
- const height=p.name==='Marina Bay Sands'?150:105;
+ const width=p.name==='My Home'?115:105;
+ const height=p.name==='Marina Bay Sands'?145:105;
 
- // shadow
  roundRect(x-width/2+8,y-height/2+12,width,height,14,'#52676a30');
 
- // building
  roundRect(x-width/2,y-height/2,width,height,14,p.color);
 
- // roof
  roundRect(x-width/2-4,y-height/2-8,width+8,19,7,'#fff2df');
 
- // windows
  for(let r=0;r<3;r++){
   for(let c=0;c<3;c++){
-   roundRect(x-width/2+14+c*25,y-height/2+24+r*23,15,14,3,'#c4ecfa');
+   roundRect(
+    x-width/2+14+c*26,
+    y-height/2+24+r*23,
+    15,14,3,'#c4ecfa'
+   );
   }
  }
 
- // door
  roundRect(x-12,y+height/2-31,24,31,5,'#a77a60');
 
- // sign
- roundRect(x-75,y-height/2-43,150,27,9,'#ffffffed');
+ roundRect(x-83,y-height/2-43,166,28,9,'#ffffffed');
+
  ctx.fillStyle='#51445f';
  ctx.font='bold 11px Arial';
  ctx.textAlign='center';
  ctx.textBaseline='middle';
  ctx.fillText(p.emoji+' '+p.name,x,y-height/2-29);
-}
 
-function drawLand(){
- // grass decoration
- for(let i=-900;i<=1100;i+=170){
-  drawTree(i,-350);
-  drawTree(i,510);
+ if(data.visited.has(p.name)){
+  ctx.font='bold 17px Arial';
+  ctx.fillStyle='#ffffff';
+  ctx.fillText('⭐',x+42,y-height/2-55);
  }
- for(let y=-250;y<=450;y+=160){
-  drawTree(-800,y);
-  drawTree(1100,y);
- }
-
- drawRoads();
-
- for(const p of places)drawBuilding(p);
 }
 
 /* CHARACTER */
 
 function drawCharacter(){
- const x=player.x,y=player.y-player.jumping;
-
- // shadow
- ctx.fillStyle='#364c4b35';
- ctx.beginPath();ctx.ellipse(x,y+22,18,8,0,0,Math.PI*2);ctx.fill();
+ const x=player.x;
+ const y=player.y-player.jumping;
 
  const bob=player.moving?Math.sin(player.step)*3:0;
+
+ ctx.fillStyle='#364c4b35';
+ ctx.beginPath();
+ ctx.ellipse(x,player.y+22,18,8,0,0,Math.PI*2);
+ ctx.fill();
 
  ctx.save();
  ctx.translate(x,y-bob);
  ctx.rotate(player.facing);
 
- // legs
+ // Legs
  roundRect(-12,10,10,20,5,'#657bc4');
  roundRect(3,10,10,20,5,'#657bc4');
 
- // shoes
+ // Shoes
  roundRect(-14,26,13,7,4,'#ffffff');
  roundRect(3,26,13,7,4,'#ffffff');
 
- // body
+ // Body
  roundRect(-16,-17,32,34,11,'#ff91b8');
 
- // arms
+ // Arms
  roundRect(-23,-12,8,23,5,'#ffd1ad');
  roundRect(15,-12,8,23,5,'#ffd1ad');
 
- // neck
+ // Neck
  roundRect(-5,-23,10,10,4,'#ffd1ad');
 
- // head
+ // Face
  ctx.fillStyle='#ffd1ad';
- ctx.beginPath();ctx.arc(0,-33,18,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(0,-33,18,0,Math.PI*2);
+ ctx.fill();
 
- // hair
+ // Hair
  ctx.fillStyle='#56382e';
  ctx.beginPath();
  ctx.arc(0,-39,18,Math.PI,Math.PI*2);
  ctx.lineTo(18,-32);
  ctx.quadraticCurveTo(8,-27,3,-36);
  ctx.quadraticCurveTo(-5,-25,-18,-31);
- ctx.closePath();ctx.fill();
+ ctx.closePath();
+ ctx.fill();
 
- // eyes
+ // Eyes
  ctx.fillStyle='#443d52';
- ctx.beginPath();ctx.arc(-6,-32,2,0,Math.PI*2);ctx.fill();
- ctx.beginPath();ctx.arc(6,-32,2,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(-6,-32,2,0,Math.PI*2);
+ ctx.fill();
+ ctx.beginPath();
+ ctx.arc(6,-32,2,0,Math.PI*2);
+ ctx.fill();
 
- // smile
- ctx.strokeStyle='#a85f64';ctx.lineWidth=1.5;
- ctx.beginPath();ctx.arc(0,-27,5,.1,Math.PI-.1);ctx.stroke();
+ // Smile
+ ctx.strokeStyle='#a85f64';
+ ctx.lineWidth=1.5;
+ ctx.beginPath();
+ ctx.arc(0,-27,5,.1,Math.PI-.1);
+ ctx.stroke();
 
- // cheeks
+ // Cheeks
  ctx.fillStyle='#f59baa';
- ctx.beginPath();ctx.arc(-12,-27,4,0,Math.PI*2);ctx.fill();
- ctx.beginPath();ctx.arc(12,-27,4,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(-12,-27,4,0,Math.PI*2);
+ ctx.fill();
+ ctx.beginPath();
+ ctx.arc(12,-27,4,0,Math.PI*2);
+ ctx.fill();
 
  ctx.restore();
 
- // name
  ctx.fillStyle='#51445f';
  ctx.font='bold 11px Arial';
  ctx.textAlign='center';
  ctx.fillText('YOU',x,y-60);
 }
 
-/* TRANSPORT */
-
-const routes=[
- {type:'MRT',from:'MRT Station',to:'Marina Bay Sands',cost:8,stops:['MRT Station','HDB Neighbourhood','Marina Bay Sands'],colour:'#70bce9'},
- {type:'BUS',from:'HDB Neighbourhood',to:'Jewel Changi',cost:6,stops:['HDB Neighbourhood','Bugis & Haji Lane','Jewel Changi'],colour:'#ffc06e'},
- {type:'RTS',from:'Woodlands North',to:'Bukit Chagar',cost:20,stops:['Woodlands North','Bukit Chagar'],colour:'#70c69b'}
-];
-
-let ride=null;
-
-function startRide(i){
- const r=routes[i];
- if(ride){toast('Already travelling!');return;}
- if(data.credits<r.cost){toast('Not enough credits!');return;}
-
- const a=places.find(p=>p.name===r.from);
- const b=places.find(p=>p.name===r.to);
-
- data.credits-=r.cost;
- player.x=a.x;player.y=a.y+60;
- ride={r,a,b,time:0,duration:i===2?12:9};
- stats();save();closePanel();
- document.getElementById('hint').textContent='🚆 Your '+r.type+' journey has started!';
- toast('Boarding '+r.type+'!');
-}
-
-function updateRide(dt){
- if(!ride)return;
-
- ride.time+=dt;
- const p=Math.min(ride.time/ride.duration,1);
- player.x=ride.a.x+(ride.b.x-ride.a.x)*p;
- player.y=ride.a.y+60+(ride.b.y-ride.a.y)*p;
-
- const stop=Math.min(ride.r.stops.length-1,Math.floor(p*(ride.r.stops.length-1)));
- document.getElementById('hint').textContent='🚆 '+ride.r.type+': '+ride.r.stops[stop]+' → '+ride.b.name;
-
- if(p>=1){
-  data.stars+=12;
-  data.visited.add(ride.b.name);
-  if(!data.completed.includes('ride'))data.completed.push('ride');
-  toast('Arrived at '+ride.b.name+'! +12 stars');
-  player.x=ride.b.x+60;
-  player.y=ride.b.y+60;
-  ride=null;
-  stats();save();
- }
-}
-
-/* CAMERA */
+/* WORLD RENDERING */
 
 let cameraX=0,cameraY=0;
-function cameraUpdate(){
- cameraX=player.x-W/2;
- cameraY=player.y-H/2+40;
-}
 
-function screenX(x){return x-cameraX;}
-function screenY(y){return y-cameraY;}
+function renderWorld(){
+ ctx.clearRect(0,0,W,H);
+
+ ctx.fillStyle='#a2d99a';
+ ctx.fillRect(0,0,W,H);
+
+ cameraX=player.x-W/2;
+ cameraY=player.y-H/2+35;
+
+ ctx.save();
+ ctx.translate(-cameraX,-cameraY);
+
+ ctx.fillStyle='#a2d99a';
+ ctx.fillRect(-1500,-1000,3200,2200);
+
+ for(let i=-1100;i<=1100;i+=170){
+  drawTree(i,-350);
+  drawTree(i,650);
+ }
+
+ for(let y=-250;y<=550;y+=160){
+  drawTree(-1000,y);
+  drawTree(1150,y);
+ }
+
+ drawRoads();
+
+ places.forEach(drawBuilding);
+
+ drawCharacter();
+
+ ctx.restore();
+}
 
 /* MOVEMENT */
 
 let keys={};
 let joy={x:0,y:0};
-let speed=235;
+const speed=235;
 let jumping=false;
+let ride=null;
 
 window.addEventListener('keydown',e=>{
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)){
+  e.preventDefault();
+ }
+
  keys[e.code]=true;
+
  if(e.code==='Space')jump();
 });
-window.addEventListener('keyup',e=>keys[e.code]=false);
+
+window.addEventListener('keyup',e=>{
+ keys[e.code]=false;
+});
 
 function jump(){
  if(!jumping&&!ride){
   jumping=true;
   player.jumping=55;
   toast('Wheeee! 🥳');
-  setTimeout(()=>{jumping=false;player.jumping=0;},550);
+
+  setTimeout(()=>{
+   jumping=false;
+   player.jumping=0;
+  },550);
  }
 }
-
-let last=performance.now();
-let saveTime=0;
 
 function move(dt){
  if(ride)return;
 
- let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;
- let dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+joy.y;
+ let dx=
+  (keys.KeyD||keys.ArrowRight?1:0)-
+  (keys.KeyA||keys.ArrowLeft?1:0)+joy.x;
 
- const length=Math.hypot(dx,dy);
- player.moving=length>.1;
+ let dy=
+  (keys.KeyS||keys.ArrowDown?1:0)-
+  (keys.KeyW||keys.ArrowUp?1:0)+joy.y;
 
- if(length>1){dx/=length;dy/=length;}
+ let len=Math.hypot(dx,dy);
+
+ player.moving=len>.1;
+
+ if(len>1){
+  dx/=len;
+  dy/=len;
+ }
 
  player.x+=dx*speed*dt;
  player.y+=dy*speed*dt;
@@ -468,36 +586,183 @@ function move(dt){
  }
 }
 
-function render(now){
+/* JOYSTICK */
+
+const joystick=document.getElementById('joystick');
+const stick=document.getElementById('stick');
+let active=false;
+
+joystick.addEventListener('pointerdown',e=>{
+ active=true;
+ joystick.setPointerCapture(e.pointerId);
+ joyMove(e);
+});
+
+joystick.addEventListener('pointermove',e=>{
+ if(active)joyMove(e);
+});
+
+function resetJoy(){
+ active=false;
+ joy={x:0,y:0};
+ stick.style.left='32px';
+ stick.style.top='32px';
+}
+
+joystick.addEventListener('pointerup',resetJoy);
+joystick.addEventListener('pointercancel',resetJoy);
+
+function joyMove(e){
+ const r=joystick.getBoundingClientRect();
+
+ let x=e.clientX-r.left-r.width/2;
+ let y=e.clientY-r.top-r.height/2;
+
+ let len=Math.hypot(x,y);
+
+ if(len>35){
+  x=x/len*35;
+  y=y/len*35;
+ }
+
+ joy={x:x/35,y:y/35};
+
+ stick.style.left=32+x+'px';
+ stick.style.top=32+y+'px';
+}
+
+/* TRANSPORT */
+
+const routes=[
+ {
+  type:'MRT',
+  from:'MRT Station',
+  to:'Marina Bay Sands',
+  cost:8,
+  stops:['MRT Station','HDB Neighbourhood','Marina Bay Sands']
+ },
+ {
+  type:'BUS',
+  from:'HDB Neighbourhood',
+  to:'Jewel Changi',
+  cost:6,
+  stops:['HDB Neighbourhood','Bugis & Haji Lane','Jewel Changi']
+ },
+ {
+  type:'RTS LINK',
+  from:'Woodlands North',
+  to:'Bukit Chagar',
+  cost:20,
+  stops:['Woodlands North','Bukit Chagar']
+ },
+ {
+  type:'BUS',
+  from:'Bukit Chagar',
+  to:'LEGOLAND Malaysia',
+  cost:12,
+  stops:['Bukit Chagar','JB City Square','LEGOLAND Malaysia']
+ }
+];
+
+function startRide(i){
+ if(ride){
+  toast('You are already travelling!');
+  return;
+ }
+
+ const r=routes[i];
+
+ if(data.credits<r.cost){
+  toast('Not enough credits!');
+  return;
+ }
+
+ const a=places.find(p=>p.name===r.from);
+ const b=places.find(p=>p.name===r.to);
+
+ if(!a||!b)return;
+
+ data.credits-=r.cost;
+
+ player.x=a.x;
+ player.y=a.y+60;
+
+ ride={
+  r,a,b,time:0,
+  duration:r.type==='RTS LINK'?12:9
+ };
+
+ stats();
+ save();
+ closePanel();
+
+ toast('Boarding '+r.type+'! 🚆');
+}
+
+function updateRide(dt){
+ if(!ride)return;
+
+ ride.time+=dt;
+
+ const p=Math.min(ride.time/ride.duration,1);
+
+ player.x=ride.a.x+(ride.b.x-ride.a.x)*p;
+ player.y=ride.a.y+60+(ride.b.y-ride.a.y)*p;
+
+ const stop=Math.min(
+  ride.r.stops.length-1,
+  Math.floor(p*(ride.r.stops.length-1))
+ );
+
+ document.getElementById('hint').textContent=
+  '🚆 '+ride.r.type+': '+ride.r.stops[stop];
+
+ if(p>=1){
+  const destination=ride.b.name;
+
+  data.stars+=12;
+  data.visited.add(destination);
+
+  if(!data.completed.includes('ride')){
+   data.completed.push('ride');
+  }
+
+  player.x=ride.b.x+60;
+  player.y=ride.b.y+60;
+
+  ride=null;
+
+  stats();
+  save();
+
+  document.getElementById('hint').textContent=
+   'Welcome to '+destination+'!';
+
+  toast('You arrived! +12 stars 🌟');
+ }
+}
+
+/* MAIN GAME LOOP */
+
+let last=performance.now();
+let saveTimer=0;
+
+function gameLoop(now){
  const dt=Math.min((now-last)/1000,.05);
  last=now;
 
  move(dt);
  updateRide(dt);
- cameraUpdate();
+ renderWorld();
 
- ctx.clearRect(0,0,W,H);
+ saveTimer+=dt;
 
- // sky background
- ctx.fillStyle='#a9dcf7';
- ctx.fillRect(0,0,W,H);
+ if(saveTimer>5){
+  save();
+  saveTimer=0;
+ }
 
- ctx.save();
- ctx.translate(-cameraX,-cameraY);
-
- // world grass
- ctx.fillStyle='#a2d99a';
- ctx.fillRect(-1500,-1000,3200,2200);
-
- drawLand();
- drawCharacter();
-
- ctx.restore();
-
- saveTime+=dt;
- if(saveTime>5){save();saveTime=0;}
-
- requestAnimationFrame(render);
+ requestAnimationFrame(gameLoop);
 }
 
 /* PANELS */
@@ -510,7 +775,11 @@ function show(title,html){
  body.innerHTML=html;
  dialog.classList.add('open');
 }
-function closePanel(){dialog.classList.remove('open');}
+
+function closePanel(){
+ dialog.classList.remove('open');
+}
+
 window.closePanel=closePanel;
 
 function openPanel(type){
@@ -520,27 +789,38 @@ function openPanel(type){
    <p>Choose your next adventure!</p>
    ${places.map((p,i)=>`
     <div class="option">
-     <span><b>${p.emoji} ${p.name}</b><br><small>${p.desc}</small></span>
+     <span>
+      <b>${p.emoji} ${p.name}</b><br>
+      <small>${p.desc}</small>
+     </span>
      <button onclick="visitPlace(${i})">Visit</button>
-    </div>`).join('')}
+    </div>
+   `).join('')}
   `);
  }
 
  if(type==='travel'){
   show('🚆 Transport Adventure',`
-   <p>Choose a vehicle and experience the journey.</p>
+   <p>Choose your vehicle and destination.</p>
    ${routes.map((r,i)=>`
     <div class="option">
-     <span><b>${r.type}: ${r.from} → ${r.to}</b><br><small>${r.cost} credits · ${r.stops.length} stops</small></span>
+     <span>
+      <b>${r.type}</b><br>
+      ${r.from} → ${r.to}<br>
+      <small>${r.cost} credits · ${r.stops.length} stops</small>
+     </span>
      <button onclick="startRide(${i})">Ride</button>
-    </div>`).join('')}
-    <p style="font-size:11px;color:#888">Game simulations, not live transport schedules.</p>
+    </div>
+   `).join('')}
+   <p style="font-size:11px;color:#888">
+    Simulated journeys, not live transport schedules.
+   </p>
   `);
  }
 
  if(type==='home'){
   show('🏡 My Little Home',`
-   <p>Welcome to your family home!</p>
+   <h3>Welcome home!</h3>
    <p>⭐ Stars: ${data.stars}</p>
    <p>💳 Credits: ${data.credits}</p>
    <p>📍 Places discovered: ${data.visited.size}</p>
@@ -550,81 +830,144 @@ function openPanel(type){
 
  if(type==='learn'){
   show('📚 Little Travel Academy',`
-   <p>Learn English, travel vocabulary and geography.</p>
-   <div class="option"><span>📖 Travel Dictionary<br><small>New words and meanings</small></span><button onclick="vocabGame()">Learn</button></div>
-   <div class="option"><span>🌏 Explorer Quiz<br><small>Singapore and Johor knowledge</small></span><button onclick="quizGame()">Play</button></div>
-   <div class="option"><span>🧭 Directions Challenge<br><small>Learn navigation</small></span><button onclick="directionGame()">Play</button></div>
+   <p>Learn English, geography and travel vocabulary.</p>
+
+   <div class="option">
+    <span>📖 Travel Dictionary<br><small>Learn new words</small></span>
+    <button onclick="vocabGame()">Learn</button>
+   </div>
+
+   <div class="option">
+    <span>🌏 Explorer Quiz<br><small>Singapore and Johor</small></span>
+    <button onclick="quizGame()">Play</button>
+   </div>
+
+   <div class="option">
+    <span>🧭 Directions Challenge<br><small>Learn navigation</small></span>
+    <button onclick="directionGame()">Play</button>
+   </div>
+
    <p>Completed lessons: ${data.learned}</p>
   `);
  }
 
  if(type==='daily'){
   const claimed=data.daily.lastClaim===today();
+
   const rewards=[10,15,20,25,30,40,100];
+
   const next=rewards[Math.min(data.daily.streak||0,6)];
+
   show('🎁 Daily Rewards',`
    <h2>🔥 ${data.daily.streak||0} day streak</h2>
    <p>Today's reward: ⭐ ${next} + 💳 10 credits</p>
+
    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
-    ${rewards.map((v,i)=>`<div style="background:#fff0f6;padding:10px 3px;text-align:center;border-radius:12px;font-size:12px">🎁<br>Day ${i+1}<br>⭐ ${v}</div>`).join('')}
-   </div><br>
-   <button ${claimed?'disabled':''} onclick="claimDaily()">${claimed?'Already collected':'Collect reward'}</button>
+    ${rewards.map((v,i)=>`
+     <div style="background:#fff0f6;padding:10px 3px;text-align:center;border-radius:12px;font-size:12px">
+      🎁<br>Day ${i+1}<br>⭐ ${v}
+     </div>
+    `).join('')}
+   </div>
+
+   <br>
+   <button ${claimed?'disabled':''} onclick="claimDaily()">
+    ${claimed?'Already collected':'Collect reward'}
+   </button>
   `);
  }
 
  if(type==='missions'){
   show('🎯 Missions',`
-   <div class="option"><span>📍 Discover 2 places</span><b>${data.visited.size>=2?'✓':'⭐ 10'}</b></div>
-   <div class="option"><span>📚 Finish a lesson</span><b>${data.learned>0?'✓':'⭐ 10'}</b></div>
-   <div class="option"><span>🚆 Complete a journey</span><b>${data.completed.includes('ride')?'✓':'⭐ 15'}</b></div>
+   <div class="option">
+    <span>📍 Discover 2 places</span>
+    <b>${data.visited.size>=2?'✓':'⭐ 10'}</b>
+   </div>
+
+   <div class="option">
+    <span>📚 Finish a lesson</span>
+    <b>${data.learned>0?'✓':'⭐ 10'}</b>
+   </div>
+
+   <div class="option">
+    <span>🚆 Complete a journey</span>
+    <b>${data.completed.includes('ride')?'✓':'⭐ 15'}</b>
+   </div>
+
    <button onclick="claimMission('explore')">Claim exploration</button>
    <button onclick="claimMission('learn')">Claim learning</button>
    <button onclick="claimMission('ride')">Claim travel</button>
   `);
  }
 }
+
 window.openPanel=openPanel;
 
 /* VISIT PLACES */
 
 window.visitPlace=i=>{
  const p=places[i];
+
  player.x=p.x+75;
  player.y=p.y+60;
 
  if(!data.visited.has(p.name)){
   data.visited.add(p.name);
   data.stars+=5;
-  stats();save();
-  toast('New discovery! +5 stars');
- }else toast('Welcome to '+p.name+'!');
+  stats();
+  save();
+  toast('New discovery! +5 stars 🌟');
+ }else{
+  toast('Welcome to '+p.name+'!');
+ }
 
  closePanel();
 };
 
+/* GO HOME */
+
 window.goHome=()=>{
- player.x=0;player.y=70;
- toast('Welcome home! 🏡');
+ if(ride){
+  toast('Finish your journey first!');
+  return;
+ }
+
+ player.x=0;
+ player.y=70;
  save();
+ toast('Welcome home! 🏡');
 };
 
 /* INTERACTION */
 
 window.interact=()=>{
- if(ride){toast('Enjoy your journey!');return;}
-
- let nearest=null,dist=Infinity;
- for(const p of places){
-  const d=Math.hypot(player.x-p.x,player.y-p.y);
-  if(d<dist){dist=d;nearest=p;}
+ if(ride){
+  toast('Enjoy your journey!');
+  return;
  }
 
- if(dist>130){toast('Walk closer to a building!');return;}
+ let nearest=null;
+ let dist=Infinity;
+
+ for(const p of places){
+  const d=Math.hypot(player.x-p.x,player.y-p.y);
+
+  if(d<dist){
+   dist=d;
+   nearest=p;
+  }
+ }
+
+ if(dist>145){
+  toast('Walk closer to a building!');
+  return;
+ }
 
  if(!data.visited.has(nearest.name)){
   data.visited.add(nearest.name);
   data.stars+=5;
-  stats();save();
+  stats();
+  save();
  }
 
  show(nearest.emoji+' '+nearest.name,`
@@ -637,13 +980,55 @@ window.interact=()=>{
 /* DICTIONARY */
 
 const words=[
- {w:'Platform',cn:'月台',pron:'PLAT-form',meaning:'A raised area beside train tracks where passengers wait.',example:'Wait behind the yellow line on the platform.',q:'Where do you wait for a train?',a:['Platform','Car park','Food court'],correct:0},
- {w:'Transfer',cn:'转乘',pron:'trans-FER',meaning:'To change from one train or bus service to another.',example:'We transfer to another line at the interchange.',q:'What does transfer mean?',a:['Change service','Buy food','Leave town'],correct:0},
- {w:'Fare',cn:'车资',pron:'FAIR',meaning:'The money you pay for a journey.',example:'Please pay your bus fare.',q:'What is a fare?',a:['Transport payment','Station map','Train seat'],correct:0},
- {w:'Destination',cn:'目的地',pron:'des-ti-NAY-shun',meaning:'The place you are travelling to.',example:'Our destination is Johor Bahru.',q:'What is your destination?',a:['Where you are going','Where you started','Your travel card'],correct:0},
- {w:'Alight',cn:'下车',pron:'uh-LIGHT',meaning:'To get off a bus or train.',example:'Please alight at the next stop.',q:'What does alight mean?',a:['Get off','Get on','Run faster'],correct:0},
- {w:'Board',cn:'上车',pron:'BORD',meaning:'To get onto a vehicle.',example:'Please board the train carefully.',q:'What does board mean?',a:['Get onto a vehicle','Get off','Buy food'],correct:0},
- {w:'Interchange',cn:'转换站',pron:'IN-ter-change',meaning:'A station where you can change transport lines.',example:'We change trains at the interchange.',q:'What is an interchange?',a:['Connecting station','Bus ticket','Shopping mall'],correct:0}
+ {
+  w:'Platform',cn:'月台',pron:'PLAT-form',
+  meaning:'A raised area beside train tracks where passengers wait.',
+  example:'Wait behind the yellow line on the platform.',
+  q:'Where do you wait for a train?',
+  a:['Platform','Car park','Food court'],correct:0
+ },
+ {
+  w:'Transfer',cn:'转乘',pron:'trans-FER',
+  meaning:'To change from one train or bus service to another.',
+  example:'We transfer to another line at the interchange.',
+  q:'What does transfer mean?',
+  a:['Change service','Buy food','Leave town'],correct:0
+ },
+ {
+  w:'Fare',cn:'车资',pron:'FAIR',
+  meaning:'The money you pay for a journey.',
+  example:'Please pay your bus fare.',
+  q:'What is a fare?',
+  a:['Transport payment','Station map','Train seat'],correct:0
+ },
+ {
+  w:'Destination',cn:'目的地',pron:'des-ti-NAY-shun',
+  meaning:'The place you are travelling to.',
+  example:'Our destination is Johor Bahru.',
+  q:'What is your destination?',
+  a:['Where you are going','Where you started','Your travel card'],correct:0
+ },
+ {
+  w:'Alight',cn:'下车',pron:'uh-LIGHT',
+  meaning:'To get off a bus or train.',
+  example:'Please alight at the next stop.',
+  q:'What does alight mean?',
+  a:['Get off','Get on','Run faster'],correct:0
+ },
+ {
+  w:'Board',cn:'上车',pron:'BORD',
+  meaning:'To get onto a vehicle.',
+  example:'Please board the train carefully.',
+  q:'What does board mean?',
+  a:['Get onto a vehicle','Get off','Buy food'],correct:0
+ },
+ {
+  w:'Interchange',cn:'转换站',pron:'IN-ter-change',
+  meaning:'A station where you can change transport lines.',
+  example:'We change trains at the interchange.',
+  q:'What is an interchange?',
+  a:['Connecting station','Bus ticket','Shopping mall'],correct:0
+ }
 ];
 
 let wordIndex=0;
@@ -655,6 +1040,7 @@ window.vocabGame=()=>{
 
 function showWord(){
  const v=words[wordIndex];
+
  show('📖 Travel Dictionary',`
   <div style="background:#fff0f6;padding:15px;border-radius:16px">
    <h2>${v.w}</h2>
@@ -663,16 +1049,25 @@ function showWord(){
    <p>${v.meaning}</p>
    <p><i>Example:</i> ${v.example}</p>
   </div>
+
   <p><b>Quick check:</b> ${v.q}</p>
-  ${v.a.map((a,i)=>`<button class="quizChoice" onclick="wordAnswer(${i})">${a}</button>`).join('')}
+
+  ${v.a.map((a,i)=>`
+   <button class="quizChoice" onclick="wordAnswer(${i})">${a}</button>
+  `).join('')}
  `);
 }
 
 window.wordAnswer=i=>{
  const v=words[wordIndex];
+
  if(i===v.correct){
-  data.stars+=8;data.credits+=3;data.learned++;
-  stats();save();
+  data.stars+=8;
+  data.credits+=3;
+  data.learned++;
+  stats();
+  save();
+
   show('🌟 Excellent!',`
    <p>Correct! You learned ${v.w}.</p>
    <p>⭐ +8 stars · 💳 +3 credits</p>
@@ -687,29 +1082,68 @@ window.wordAnswer=i=>{
 /* QUIZ */
 
 const questions=[
- {q:'Which is the Singapore RTS terminal?',a:['Woodlands North','Bukit Chagar','JB Sentral'],c:0,why:'Woodlands North is the Singapore terminal.'},
- {q:'Which is the Johor RTS terminal?',a:['Marina Bay','Bukit Chagar','Woodlands'],c:1,why:'Bukit Chagar is the Johor Bahru terminal.'},
- {q:'What should you check before boarding a bus?',a:['Route and number','Nothing','Only the colour'],c:0,why:'Always check the route and destination.'},
- {q:'What does alight mean?',a:['Get off','Get on','Buy a ticket'],c:0,why:'Alight means to get off a vehicle.'},
- {q:'Which attraction has an indoor waterfall?',a:['Jewel Changi','Bugis','Sentosa'],c:0,why:'Jewel Changi is famous for its Rain Vortex.'},
- {q:'Where are the Supertrees?',a:['Gardens by the Bay','Woodlands','JB City Square'],c:0,why:'Gardens by the Bay is famous for its Supertrees.'}
+ {
+  q:'Which is the Singapore RTS terminal?',
+  a:['Woodlands North','Bukit Chagar','JB Sentral'],
+  c:0,
+  why:'Woodlands North is the Singapore terminal.'
+ },
+ {
+  q:'Which is the Johor RTS terminal?',
+  a:['Marina Bay','Bukit Chagar','Woodlands'],
+  c:1,
+  why:'Bukit Chagar is the Johor Bahru terminal.'
+ },
+ {
+  q:'What should you check before boarding a bus?',
+  a:['Route and number','Nothing','Only the colour'],
+  c:0,
+  why:'Always check the route and destination.'
+ },
+ {
+  q:'What does alight mean?',
+  a:['Get off','Get on','Buy a ticket'],
+  c:0,
+  why:'Alight means to get off a vehicle.'
+ },
+ {
+  q:'Which attraction has an indoor waterfall?',
+  a:['Jewel Changi','Bugis','Sentosa'],
+  c:0,
+  why:'Jewel Changi is famous for its Rain Vortex.'
+ },
+ {
+  q:'Where are the Supertrees?',
+  a:['Gardens by the Bay','Woodlands','JB City Square'],
+  c:0,
+  why:'Gardens by the Bay is famous for its Supertrees.'
+ }
 ];
 
 window.quizGame=()=>{
  const q=questions[Math.floor(Math.random()*questions.length)];
+
  show('🌏 Explorer Quiz',`
   <p>${q.q}</p>
-  ${q.a.map((a,i)=>`<button class="quizChoice" onclick="quizAnswer(${i},${q.c},${JSON.stringify(q.why)})">${a}</button>`).join('')}
+  ${q.a.map((a,i)=>`
+   <button class="quizChoice" onclick="quizAnswer(${i},${q.c},${JSON.stringify(q.why)})">${a}</button>
+  `).join('')}
  `);
 };
 
 window.quizAnswer=(i,c,why)=>{
  if(i===c){
-  data.stars+=12;data.credits+=4;data.learned++;
-  stats();save();
+  data.stars+=12;
+  data.credits+=4;
+  data.learned++;
+  stats();
+  save();
+
   show('🎉 Correct!',`
-   <p>${why}</p><p>⭐ +12 · 💳 +4</p>
+   <p>${why}</p>
+   <p>⭐ +12 · 💳 +4</p>
    <button onclick="quizGame()">Next question</button>
+   <button onclick="openPanel('learn')">Academy home</button>
   `);
  }else{
   show('😊 Try again!',`
@@ -718,6 +1152,8 @@ window.quizAnswer=(i,c,why)=>{
   `);
  }
 };
+
+/* DIRECTIONS */
 
 window.directionGame=()=>{
  show('🧭 Directions Challenge',`
@@ -730,8 +1166,11 @@ window.directionGame=()=>{
 
 window.directionAnswer=correct=>{
  if(correct){
-  data.stars+=10;data.learned++;
-  stats();save();
+  data.stars+=10;
+  data.learned++;
+  stats();
+  save();
+
   show('🧭 Great navigation!',`
    <p>North is correct! +10 stars.</p>
    <button onclick="openPanel('learn')">Back to Academy</button>
@@ -744,29 +1183,46 @@ window.directionAnswer=correct=>{
  }
 };
 
-/* DAILY */
+/* DAILY REWARDS */
 
 function today(){
  const d=new Date();
- return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+ return d.getFullYear()+'-'+
+  String(d.getMonth()+1).padStart(2,'0')+'-'+
+  String(d.getDate()).padStart(2,'0');
 }
 
 window.claimDaily=()=>{
  const t=today();
- if(data.daily.lastClaim===t){toast('Already collected today!');return;}
+
+ if(data.daily.lastClaim===t){
+  toast('Already collected today!');
+  return;
+ }
 
  const yesterday=new Date();
  yesterday.setDate(yesterday.getDate()-1);
- const y=yesterday.getFullYear()+'-'+String(yesterday.getMonth()+1).padStart(2,'0')+'-'+String(yesterday.getDate()).padStart(2,'0');
 
- data.daily.streak=data.daily.lastClaim===y?Math.min((data.daily.streak||0)+1,7):1;
+ const y=yesterday.getFullYear()+'-'+
+  String(yesterday.getMonth()+1).padStart(2,'0')+'-'+
+  String(yesterday.getDate()).padStart(2,'0');
+
+ data.daily.streak=
+  data.daily.lastClaim===y?
+  Math.min((data.daily.streak||0)+1,7):1;
+
  data.daily.lastClaim=t;
 
  const rewards=[10,15,20,25,30,40,100];
  const prize=rewards[data.daily.streak-1];
 
- data.stars+=prize;data.credits+=10;
- stats();save();
+ data.stars+=prize;
+ data.credits+=10;
+
+ stats();
+ save();
+
  openPanel('daily');
  toast('Gift collected! +'+prize+' stars!');
 };
@@ -779,63 +1235,46 @@ window.claimMission=id=>{
   learn:data.learned>0,
   ride:data.completed.includes('ride')
  };
+
  const reward={explore:10,learn:10,ride:15};
 
- if(data.claimed.includes(id)){toast('Already claimed!');return;}
- if(!req[id]){toast('Complete the mission first!');return;}
+ if(data.claimed.includes(id)){
+  toast('Already claimed!');
+  return;
+ }
+
+ if(!req[id]){
+  toast('Complete the mission first!');
+  return;
+ }
 
  data.claimed.push(id);
  data.stars+=reward[id];
- stats();save();
+
+ stats();
+ save();
+
  openPanel('missions');
  toast('Mission completed! +'+reward[id]+' stars!');
 };
 
-/* JOYSTICK */
-
-const joystick=document.getElementById('joystick');
-const stick=document.getElementById('stick');
-let active=false;
-
-joystick.addEventListener('pointerdown',e=>{
- active=true;joystick.setPointerCapture(e.pointerId);joyMove(e);
-});
-joystick.addEventListener('pointermove',e=>{if(active)joyMove(e);});
-joystick.addEventListener('pointerup',resetJoy);
-joystick.addEventListener('pointercancel',resetJoy);
-
-function resetJoy(){
- active=false;joy={x:0,y:0};
- stick.style.left='32px';stick.style.top='32px';
-}
-
-function joyMove(e){
- const r=joystick.getBoundingClientRect();
- let x=e.clientX-r.left-r.width/2;
- let y=e.clientY-r.top-r.height/2;
- const len=Math.hypot(x,y);
- if(len>35){x=x/len*35;y=y/len*35;}
- joy={x:x/35,y:y/35};
- stick.style.left=32+x+'px';
- stick.style.top=32+y+'px';
-}
-
-/* START GAME */
-
-stats();
-
-document.getElementById('loadtext').textContent='Building your neighbourhood...';
-document.querySelector('#progress span').style.width='100%';
-
-requestAnimationFrame(render);
-
-setTimeout(()=>{
- document.getElementById('loading').style.display='none';
- toast('Welcome to WOOHOOOO! 🌈');
-},700);
+/* STARTUP */
 
 window.addEventListener('beforeunload',save);
 
+stats();
+
+// Start rendering immediately.
+renderWorld();
+requestAnimationFrame(gameLoop);
+
+// Show welcome message without blocking the game.
+setTimeout(()=>{
+ toast('Welcome to WOOHOOOO! 🌈');
+},300);
+
+console.log('WOOHOOOO 6.3 loaded successfully!');
 </script>
+
 </body>
 </html>

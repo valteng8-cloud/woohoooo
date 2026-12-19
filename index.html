@@ -3,1109 +3,742 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff0df">
-<title>WOOHOOOO! — Your Little World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#a9dcf7">
+<title>WOOHOOOO! 5.2 - My Little World</title>
 
 <style>
-:root {
-  --ink:#51445f;
-  --pink:#ff8db4;
-  --peach:#ffbd91;
-  --yellow:#ffe28a;
-  --mint:#a8e6cf;
-  --blue:#a9d9f5;
-  --purple:#c9b6f2;
-  --cream:#fff8ef;
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#a9dcf7;color:#493d53}
+button,input,select{font:inherit}
+button{border:0;border-radius:14px;padding:10px 14px;background:white;color:#493d53;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #ded5e6}
+button:active{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+#game{position:fixed;inset:0}
+canvas{display:block}
+#topbar{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;align-items:flex-start}
+.panel{background:#ffffffed;border:2px solid white;border-radius:18px;padding:10px 13px;box-shadow:0 4px 15px #46546a25;pointer-events:auto}
+#brand{font-weight:900;color:#e77da7;font-size:19px}
+#stats{font-size:12px;margin-top:5px}
+#actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%;pointer-events:auto}
+#actions button{padding:9px 11px;font-size:12px}
+#bottom{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px;flex-wrap:wrap;justify-content:center;width:96%;pointer-events:auto}
+#bottom button{font-size:12px}
+#hint{position:fixed;top:91px;left:50%;transform:translateX(-50%);background:#493d53dd;color:white;padding:9px 16px;border-radius:20px;font-size:13px;text-align:center;max-width:90%;pointer-events:none;transition:opacity .3s}
+#dialog{display:none;position:fixed;inset:0;z-index:100;background:#29304466;backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:16px}
+#dialog.open{display:flex;animation:fadeIn .18s ease-out}
+.modal{background:#fff;border-radius:25px;padding:21px;width:min(410px,94vw);max-height:78vh;overflow-y:auto;box-shadow:0 15px 55px #2224;animation:popIn .22s ease-out}
+.modal h2{margin:0;color:#df78a1;font-size:21px}
+.modal p{font-size:14px;line-height:1.5}
+.modal input{padding:11px;border:2px solid #eee;border-radius:12px;width:100%;margin:7px 0}
+.modal input[type=color]{height:45px;padding:3px}
+.modal button{margin:3px}
+.modal .option{display:flex;justify-content:space-between;align-items:center;padding:9px;background:#f8f3fa;border-radius:12px;margin:7px 0;gap:8px;font-size:13px}
+.modal .option button{white-space:nowrap}
+#dialogHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#closeDialog{background:#f5edf7;box-shadow:none;border-radius:50%;width:34px;height:34px;padding:0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+#joystick{display:none;position:fixed;bottom:100px;left:20px;width:112px;height:112px;border-radius:50%;background:#ffffff70;border:2px solid white;touch-action:none}
+#stick{position:absolute;width:45px;height:45px;left:31px;top:31px;border-radius:50%;background:#ed91b5;border:3px solid white}
+#jump{display:none;position:fixed;bottom:120px;right:22px;border-radius:50%;width:68px;height:68px;background:#ffe18a}
+#mapCanvas{width:100%;border-radius:14px;background:#d8f0d6}
+#memoryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.memoryCard{height:65px;font-size:24px;padding:0;background:#fff0f6;box-shadow:0 3px 0 #edc7d8}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#493d53e8;color:white;padding:11px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80;text-align:center;font-size:13px}
+#toast.show{opacity:1}
+@media(pointer:coarse){
+ #joystick,#jump{display:block}
+ #bottom{bottom:12px}
+ #hint{top:100px}
 }
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  font-family:"Trebuchet MS",Arial,sans-serif;
-  color:var(--ink);
-  background:
-    radial-gradient(circle at 10% 5%,#fff3c9,transparent 30%),
-    radial-gradient(circle at 90% 15%,#ffddea,transparent 30%),
-    linear-gradient(140deg,#fff4e9,#f4edff,#e8f8f3);
-  min-height:100vh;
-}
-
-button,input,select {font:inherit}
-button {cursor:pointer;color:var(--ink);font-weight:bold;border:0}
-
-.app {max-width:1250px;margin:auto;padding:15px}
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:16px;
-}
-
-.logo {
-  font-size:clamp(30px,5vw,48px);
-  color:#ff7fa8;
-  font-weight:1000;
-  letter-spacing:-2px;
-  text-shadow:2px 3px white;
-}
-
-.tag {font-size:11px;font-weight:bold;letter-spacing:1px;color:#92819d}
-
-.top-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-
-button,select,input {border-radius:14px}
-
-.profile-select {
-  padding:10px;
-  background:white;
-  border:2px solid #f1dbe8;
-  max-width:155px;
-}
-
-.nav {
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:5px 2px 14px;
-}
-
-.nav button {
-  background:white;
-  padding:12px 16px;
-  white-space:nowrap;
-  border-radius:16px;
-  box-shadow:0 4px 0 #e9dfea;
-}
-
-.nav button.active {
-  background:#ffb2cb;
-  box-shadow:0 4px 0 #df8da9;
-}
-
-main {
-  background:#ffffffd9;
-  border:2px solid white;
-  border-radius:28px;
-  padding:clamp(14px,3vw,28px);
-  min-height:590px;
-  box-shadow:0 12px 35px #8e78a21c;
-}
-
-h1 {font-size:clamp(26px,4vw,38px);margin:0 0 10px}
-h2 {font-size:21px;margin:8px 0}
-p {line-height:1.5}
-.muted {color:#93869c}
-.small {font-size:13px}
-
-.row {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.between {justify-content:space-between}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:15px;
-}
-
-.card {
-  background:white;
-  border:2px solid #f2e8f2;
-  border-radius:22px;
-  padding:16px;
-  box-shadow:0 5px 0 #eee4ef;
-}
-
-.primary {
-  background:#ff91b5;
-  padding:12px 18px;
-  box-shadow:0 4px 0 #df7399;
-}
-
-.secondary {
-  background:#e7dcfa;
-  padding:11px 16px;
-  box-shadow:0 4px 0 #c7b6e5;
-}
-
-.mint {
-  background:#b9efd9;
-  padding:11px 16px;
-  box-shadow:0 4px 0 #8ed1b5;
-}
-
-.yellow {
-  background:#ffe8a8;
-  padding:11px 16px;
-  box-shadow:0 4px 0 #e7ca7c;
-}
-
-.pill {
-  display:inline-block;
-  background:#fff0bd;
-  padding:6px 11px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:bold;
-  margin:3px;
-}
-
-.hero {
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:15px;
-  padding:25px;
-  border-radius:26px;
-  background:linear-gradient(120deg,#ffdce9,#fff0c5,#d8f5ed);
-  margin-bottom:18px;
-  align-items:center;
-}
-
-.hero h1 {font-size:clamp(32px,5vw,52px);line-height:1.08}
-.hero-art {text-align:center;font-size:clamp(75px,12vw,135px);filter:drop-shadow(0 8px 4px #79627a33)}
-
-.feature {
-  background:white;
-  border:2px solid #f2e8f2;
-  border-radius:20px;
-  padding:15px;
-}
-
-.emoji {font-size:48px;text-align:center;margin:10px}
-
-.scene {
-  min-height:210px;
-  background:linear-gradient(#b9e7fb 0 60%,#b5e6b4 60%);
-  border-radius:22px;
-  display:flex;
-  justify-content:center;
-  align-items:end;
-  font-size:95px;
-  overflow:hidden;
-}
-
-.banner {
-  padding:18px;
-  border-radius:22px;
-  background:linear-gradient(120deg,#d9f2ff,#e2f5d9);
-  margin:15px 0;
-}
-
-.banner.jb {background:linear-gradient(120deg,#fff0d8,#fbe1ed)}
-
-.progress {
-  height:12px;
-  background:#eee6f2;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress span {
-  display:block;
-  height:100%;
-  background:linear-gradient(90deg,#ff9dbb,#ffc96e);
-}
-
-.option {
-  padding:10px 13px;
-  background:#f4effb;
-  margin:4px;
-}
-
-.option.selected {
-  background:#ffdfeb;
-  outline:2px solid #ff9dbb;
-}
-
-.place-art {
-  height:105px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,#e5f5ff,#fff0d8);
-  border-radius:17px;
-  font-size:55px;
-}
-
-.place-art.jb {background:linear-gradient(135deg,#ffefd9,#f8dfee)}
-.place-art.rail {background:linear-gradient(135deg,#dff7ef,#dceaff)}
-
-.rts {
-  padding:20px;
-  border:2px dashed #91cbb8;
-  border-radius:22px;
-  background:linear-gradient(120deg,#e4fbf1,#e8f3ff);
-  margin:18px 0;
-}
-
-.stations {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:15px 0;
-  font-weight:bold;
-}
-
-.station {
-  background:white;
-  padding:12px;
-  border:2px solid #a7d7c7;
-  border-radius:14px;
-}
-
-.track {
-  width:70px;
-  border-top:5px dashed #70b99f;
-}
-
-.notice {
-  padding:13px;
-  border-radius:15px;
-  background:#fff5d8;
-  margin:12px 0;
-}
-
-input[type=text] {
-  padding:12px;
-  border:2px solid #eee0ed;
-  width:100%;
-  margin:5px 0 10px;
-}
-
-.character {font-size:105px;text-align:center;filter:drop-shadow(0 7px 3px #8e78a244)}
-
-.locked {opacity:.65}
-button:disabled {opacity:.45;cursor:not-allowed}
-
-footer {
-  text-align:center;
-  color:#998ca3;
-  font-size:12px;
-  padding:18px;
-}
-
-@media(max-width:680px) {
-  .hero {grid-template-columns:1fr}
-  .hero-art {font-size:85px}
-  main {min-height:500px}
-  .app {padding:10px}
-  .top-actions {width:100%}
+@media(max-width:550px){
+ #brand{font-size:16px}
+ #actions{max-width:75%}
+ #actions button{font-size:10px;padding:8px}
+ #stats{font-size:11px}
+ #bottom button{font-size:11px;padding:9px}
 }
 </style>
 </head>
 
 <body>
-<div class="app">
+<div id="game"></div>
 
-<header>
-  <div>
-    <div class="logo">WOOHOOOO! ✨</div>
-    <div class="tag">YOUR LITTLE WORLD · 新加坡 × 柔佛</div>
-  </div>
-
-  <div class="top-actions">
-    <select class="profile-select" id="profileSelect"
-      onchange="switchProfile(this.value)"></select>
-
-    <button class="primary" onclick="createProfile()">
-      + <span data-i="newPlayer">New Player</span>
-    </button>
-
-    <button class="secondary" onclick="toggleLanguage()">
-      🌐 <span id="languageLabel">中文</span>
-    </button>
-  </div>
-
-  <div class="pill">⭐ <span id="starCount">0</span></div>
-</header>
-
-<nav class="nav" id="navigation">
-  <button data-tab="home" onclick="go('home')">🏡 Home</button>
-  <button data-tab="family" onclick="go('family')">👧 Family</button>
-  <button data-tab="missions" onclick="go('missions')">🎒 Missions</button>
-  <button data-tab="explore" onclick="go('explore')">🗺️ Explore</button>
-  <button data-tab="rewards" onclick="go('rewards')">🎁 Rewards</button>
-</nav>
-
-<main id="content"></main>
-
-<footer>
-  WOOHOOOO! · A little world for big imaginations
-  <br>
-  <span id="saveStatus">AutoSave enabled</span>
-</footer>
+<div id="topbar">
+ <div class="panel">
+  <div id="brand">🌈 WOOHOOOO!</div>
+  <div id="stats">⭐ <span id="stars">0</span>　💳 <span id="balance">100</span></div>
+ </div>
+ <div id="actions">
+  <button onclick="openPanel('map')">🗺️ Map</button>
+  <button onclick="openPanel('house')">🏡 Home</button>
+  <button onclick="openPanel('daily')">🎁 Daily</button>
+  <button onclick="openPanel('games')">🎮 Games</button>
+  <button onclick="openPanel('card')">💳 Card</button>
+  <button onclick="toggleLanguage()" id="language">中文</button>
+ </div>
 </div>
 
-<script>
-/* =====================================
-   1. LANGUAGE SYSTEM
-===================================== */
+<div id="hint">Welcome! Walk around and explore your little world.</div>
 
-const words = {
-en:{
-home:"Home",family:"Family",missions:"Missions",explore:"Explore",
-rewards:"Rewards",newPlayer:"New Player",welcome:"Big adventures. Little characters.",
-welcomeSub:"Create your own family world, decorate your home and explore Singapore and Johor!",
-create:"Create my character",start:"Start exploring",
-homeTitle:"My little home",homeSub:"Welcome back to your own little world!",
-singapore:"Singapore adventures",johor:"Johor adventures",
-singaporeDesc:"Explore landmarks, gardens, neighbourhoods and local life.",
-johorDesc:"Discover heritage streets, family attractions and local culture.",
-familyTitle:"My character & family",characterName:"Character name",
-save:"Save",look:"Choose your look",hair:"Choose your hair",
-clothes:"Choose your outfit",room:"My little room",
-furniture:"Add furniture",missionsTitle:"Little learning missions",
-missionsSub:"Complete activities and earn stars!",
-correct:"Wonderful! You earned one star!",
-wrong:"Almost! Try again!",
-completed:"Completed!",exploreTitle:"Explore Singapore & Johor",
-exploreSub:"Choose a destination and discover something new.",
-locked:"Complete 3 missions to unlock destinations.",
-visit:"Explore this place",rtsTitle:"Singapore × Johor RTS Link",
-rtsDesc:"Discover the upcoming rail connection between Woodlands North and Bukit Chagar.",
-rtsStart:"Start RTS adventure",rewardsTitle:"My reward shelf",
-stars:"Stars collected",progress:"Missions completed",
-newName:"Enter your player name:",delete:"Delete profile",
-deleteConfirm:"Delete this player and all their saved progress?",
-lastPlayer:"At least one player must remain.",
-player:"Player",noName:"Please enter a name.",
-saveStatus:"Automatically saved!",
-saveError:"Could not save. Check browser storage.",
-roomEmpty:"Your room is waiting for decorations!",
-profileWelcome:"Your own adventure starts here!",
-sgFact:"Singapore is a city with beautiful gardens, modern buildings and many cultural neighbourhoods.",
-jbFact:"Johor has heritage streets, local markets, family attractions and beautiful coastal areas.",
-rtsFact:"The RTS Link connects Woodlands North in Singapore with Bukit Chagar in Johor Bahru. This is a game preview, not a live train service.",
-deleteButton:"Delete this profile",
-language:"中文"
-},
-zh:{
-home:"首页",family:"我的家庭",missions:"学习任务",explore:"探索世界",
-rewards:"我的奖励",newPlayer:"新玩家",welcome:"开启大冒险，创造可爱小角色！",
-welcomeSub:"建立自己的家庭世界，装饰温馨小屋，一起探索新加坡和柔佛！",
-create:"创建我的角色",start:"开始探索",
-homeTitle:"我的小小家园",homeSub:"欢迎回来，继续你的精彩冒险！",
-singapore:"新加坡探险",johor:"柔佛探险",
-singaporeDesc:"探索地标、花园、邻里社区和本地生活。",
-johorDesc:"发现历史街道、家庭景点和本地文化。",
-familyTitle:"我的角色与家庭",characterName:"角色名字",
-save:"保存",look:"选择你的造型",hair:"选择发型",
-clothes:"选择服装",room:"我的小房间",
-furniture:"添加家具",missionsTitle:"趣味学习任务",
-missionsSub:"完成小任务，收集星星！",
-correct:"太棒了！你获得了一颗星星！",
-wrong:"再试试看，你可以做到！",
-completed:"已完成！",exploreTitle:"探索新加坡与柔佛",
-exploreSub:"选择一个目的地，发现新的惊喜。",
-locked:"完成三个学习任务即可解锁目的地。",
-visit:"探索这个地方",rtsTitle:"新加坡 × 柔佛 RTS 跨境铁路",
-rtsDesc:"探索连接兀兰北与新山武吉查卡的跨境铁路。",
-rtsStart:"开始 RTS 冒险",rewardsTitle:"我的奖励收藏",
-stars:"已收集星星",progress:"已完成任务",
-newName:"请输入玩家名字：",delete:"删除玩家",
-deleteConfirm:"确定删除此玩家及其所有游戏进度吗？",
-lastPlayer:"至少需要保留一个玩家。",
-player:"玩家",noName:"请输入名字。",
-saveStatus:"已自动保存！",
-saveError:"无法保存，请检查浏览器储存空间。",
-roomEmpty:"你的房间正在等待漂亮的装饰！",
-profileWelcome:"属于你的冒险现在开始！",
-sgFact:"新加坡拥有美丽的花园、现代建筑和多元文化社区。",
-jbFact:"柔佛拥有历史街道、本地市集、家庭景点和美丽的海岸。",
-rtsFact:"RTS 跨境铁路连接新加坡兀兰北与新山武吉查卡。这是游戏预览，并非实时列车服务。",
-deleteButton:"删除此玩家",
-language:"English"
+<div id="bottom">
+ <button onclick="interact()">✨ Interact</button>
+ <button onclick="openPanel('build')">🛠️ Build</button>
+ <button onclick="openPanel('travel')">🚆 Travel</button>
+ <button onclick="goHome()">🏠 Go Home</button>
+</div>
+
+<div id="joystick"><div id="stick"></div></div>
+<button id="jump" onclick="jump()">⬆️</button>
+<div id="toast"></div>
+
+<div id="dialog" onclick="outsideClose(event)">
+ <div class="modal" onclick="event.stopPropagation()">
+  <div id="dialogHead">
+   <h2 id="dialogTitle">Welcome!</h2>
+   <button id="closeDialog" onclick="closePanel()">✕</button>
+  </div>
+  <div id="dialogBody"></div>
+ </div>
+</div>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
 }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------------- SAVE DATA ---------------- */
+
+const SAVE_KEY='woohoooo_52_save';
+const today=()=>new Date().toLocaleDateString('en-CA');
+
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')}catch(e){}
+
+let stars=saved.stars||0;
+let balance=saved.balance??100;
+let lang=saved.lang||'en';
+let cardName=saved.cardName||'My WOOHOOOO Card';
+let cardColour=saved.cardColour||'#ff9bc2';
+let visited=new Set(saved.visited||[]);
+let furnitureCount=saved.furnitureCount||0;
+let furniture=saved.furniture||[];
+let daily=saved.daily||{lastClaim:'',streak:0};
+
+function save(){
+ localStorage.setItem(SAVE_KEY,JSON.stringify({
+  stars,balance,lang,cardName,cardColour,
+  visited:[...visited],furnitureCount,furniture,daily,
+  player:{x:player.position.x,z:player.position.z}
+ }));
+}
+function updateStats(){
+ document.getElementById('stars').textContent=stars;
+ document.getElementById('balance').textContent=balance;
+}
+function toast(message){
+ const el=document.getElementById('toast');
+ el.textContent=message;el.classList.add('show');
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.classList.remove('show'),2300);
+}
+
+/* ---------------- LANGUAGE ---------------- */
+
+const translations={
+ en:{
+  welcome:'Welcome! Walk around and explore your little world.',
+  daily:'Daily Rewards',games:'Mini Games',map:'Explore the World',
+  home:'My Home',build:'Build and Decorate',travel:'Choose Your Journey',
+  card:'My Travel Card',collect:'Collect Today’s Gift',
+  claimed:'Already collected today',close:'Close'
+ },
+ zh:{
+  welcome:'欢迎！在你的小世界里自由探索。',
+  daily:'每日奖励',games:'小游戏',map:'探索世界',
+  home:'我的家',build:'建造与装饰',travel:'选择你的旅程',
+  card:'我的交通卡',collect:'领取今天的礼物',
+  claimed:'今天已经领取',close:'关闭'
+ }
 };
+const tr=k=>translations[lang][k]||k;
 
-function t(key){
-return words[database.language][key] || words.en[key] || key;
+/* ---------------- THREE.JS WORLD ---------------- */
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xa5dfff);
+scene.fog=new THREE.Fog(0xa5dfff,55,145);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,350);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.1;
+document.getElementById('game').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x789078,2.1));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-25,40,25);
+sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);
+scene.add(sun);
+
+const material=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const grass=material(0x8bce8d),asphalt=material(0x68717d);
+const white=material(0xffffff),pink=material(0xffb4d0);
+const blue=material(0x76c7ef),yellow=material(0xffdf88);
+const dark=material(0x46516a),wood=material(0xb7835c);
+
+function box(parent,x,y,z,w,h,d,m){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;
+ parent.add(o);return o;
 }
 
-/* =====================================
-   2. GAME STORAGE & PLAYER PROFILES
-===================================== */
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(240,240),grass);
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 
-const STORAGE_KEY="woohoooo_v4_save";
-
-function newPlayer(name){
-return {
-name:name,
-stars:0,
-done:[],
-skin:"👧🏻",
-hair:"🎀",
-outfit:"👗",
-furniture:["🛏️"],
-city:"sg",
-visits:[],
-created:Date.now()
-};
+function label(text,x,y,z){
+ const c=document.createElement('canvas');
+ c.width=512;c.height=128;
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='#ffffff';ctx.strokeStyle='#51455e';ctx.lineWidth=7;
+ ctx.beginPath();ctx.roundRect(8,8,496,112,25);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#493d53';ctx.font='bold 34px Arial';ctx.textAlign='center';
+ ctx.fillText(text,256,78);
+ const texture=new THREE.CanvasTexture(c);
+ const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true}));
+ sprite.position.set(x,y,z);sprite.scale.set(8,2,1);scene.add(sprite);
 }
 
-function loadDatabase(){
-try{
-const saved=localStorage.getItem(STORAGE_KEY);
-if(saved){
-const data=JSON.parse(saved);
-if(data && data.profiles && Object.keys(data.profiles).length){
-if(!data.profiles[data.active]){
-data.active=Object.keys(data.profiles)[0];
-}
-return data;
-}
-}
-}catch(e){
-console.warn("Save could not be loaded",e);
+function building(x,z,w,h,d,color,name){
+ const group=new THREE.Group();group.position.set(x,0,z);scene.add(group);
+ box(group,0,h/2,0,w,h,d,material(color));
+ box(group,0,h+.15,0,w+.3,.25,d+.3,white);
+ for(let yy=1.5;yy<h-1;yy+=2.5){
+  for(let xx=-w/2+1;xx<w/2;xx+=2.2){
+   box(group,xx,yy,d/2+.04,.9,1,.08,material(0xa9e4ff));
+  }
+ }
+ box(group,0,1,d/2+.12,2.1,2,.18,wood);
+ if(name)label(name,x,h+2,z);
+ return group;
 }
 
-return {
-language:"en",
-active:"player1",
-profiles:{player1:newPlayer("Player 1")}
-};
+function tree(x,z){
+ box(scene,x,1,z,.35,2,.35,wood);
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(1.5,12,10),material(0x59a86b));
+ crown.position.set(x,3,z);crown.castShadow=true;scene.add(crown);
+}
+function road(x,z,w,d){
+ box(scene,x,.04,z,w,.08,d,asphalt);
+ if(w>d){
+  for(let i=-w/2+3;i<w/2;i+=5)box(scene,x+i,.1,z,.8,.03,.13,white);
+ }else{
+  for(let i=-d/2+3;i<d/2;i+=5)box(scene,x,.1,z+i,.13,.03,.8,white);
+ }
 }
 
-let database=loadDatabase();
-let activeProfile=database.active;
-let state=database.profiles[activeProfile];
-let currentTab="home";
-let selectedDestination=null;
+road(0,0,180,7);road(0,0,7,170);
+road(30,0,7,160);road(-35,0,7,160);
+road(65,20,7,120);
 
-function saveGame(){
-try{
-database.active=activeProfile;
-database.profiles[activeProfile]=state;
-localStorage.setItem(STORAGE_KEY,JSON.stringify(database));
-const status=document.getElementById("saveStatus");
-if(status)status.textContent=t("saveStatus");
-}catch(e){
-console.error(e);
-const status=document.getElementById("saveStatus");
-if(status)status.textContent=t("saveError");
-}
-}
+for(let i=-75;i<=75;i+=12){tree(i,-13);tree(i,17)}
+building(0,0,10,5,9,0xffc0d5,'MY HOME');
+building(10,-10,9,13,8,0xffd99a,'HDB');
+building(20,-10,9,17,8,0xa5c9ed,'HDB');
+building(10,12,8,6,8,0xb8e5bd,'CAFE');
+building(-12,-12,13,4,7,0x9bd6ef,'MRT STATION');
+building(35,-20,14,25,12,0x8ebce8,'MARINA BAY');
+building(48,-5,8,16,8,0x70bf9a,'GARDENS');
+building(30,25,14,10,12,0xf1b9d2,'JEWEL');
+building(-32,12,14,7,10,0xf4bf8a,'BUGIS');
+building(-45,-25,15,8,12,0x8ed4b4,'SENTOSA');
+building(-48,35,12,8,10,0x8ac8ed,'WOODLANDS');
+building(65,40,13,11,11,0x88c8ed,'BUKIT CHAGAR');
+building(80,25,14,10,11,0xffc98e,'JB CITY SQUARE');
+building(95,55,15,9,14,0x9bdb91,'LEGOLAND');
 
-function updateProfiles(){
-const select=document.getElementById("profileSelect");
-if(!select)return;
+/* Playground */
+box(scene,10,.2,3,7,.3,6,yellow);
+box(scene,7,1.3,3,.35,2.5,.35,pink);
+box(scene,13,1.3,3,.35,2.5,.35,pink);
+box(scene,10,2.5,3,6,.25,.35,blue);
 
-select.innerHTML=Object.entries(database.profiles).map(([id,p])=>
-`<option value="${id}" ${id===activeProfile?"selected":""}>${escapeHTML(p.name)}</option>`
-).join("");
-}
+/* ---------------- PLAYER ---------------- */
 
-function createProfile(){
-const name=prompt(t("newName"));
-if(!name || !name.trim()){
-alert(t("noName"));
-return;
-}
+const player=new THREE.Group();scene.add(player);
+const skin=material(0xffd2ad),hair=material(0x51362e);
+const shirt=material(0xff92b6),pants=material(0x687fc4);
 
-const id="player_"+Date.now();
+const body= new THREE.Mesh(new THREE.CapsuleGeometry(.34,.55,5,10),shirt);
+body.position.y=1.05;body.castShadow=true;player.add(body);
 
-database.profiles[id]=newPlayer(name.trim());
-activeProfile=id;
-database.active=id;
-state=database.profiles[id];
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),skin);
+head.position.y=1.72;head.castShadow=true;player.add(head);
 
-saveGame();
-updateProfiles();
-render();
-}
+const hairMesh=new THREE.Mesh(new THREE.SphereGeometry(.36,20,12,0,Math.PI*2,0,Math.PI*.55),hair);
+hairMesh.position.y=1.83;player.add(hairMesh);
 
-function switchProfile(id){
-if(!database.profiles[id])return;
+const eyes=new THREE.Mesh(new THREE.BoxGeometry(.16,.045,.025),dark);
+eyes.position.set(0,1.72,.32);player.add(eyes);
 
-saveGame();
+const legs=new THREE.Mesh(new THREE.BoxGeometry(.48,.55,.3),pants);
+legs.position.y=.35;player.add(legs);
 
-activeProfile=id;
-database.active=id;
-state=database.profiles[id];
-selectedDestination=null;
+player.position.set(saved.player?.x??0,0,saved.player?.z??8);
 
-saveGame();
-updateProfiles();
-render();
-}
+/* ---------------- WORLD LOCATIONS ---------------- */
 
-function deleteProfile(){
-if(Object.keys(database.profiles).length<=1){
-alert(t("lastPlayer"));
-return;
-}
-
-if(!confirm(t("deleteConfirm")))return;
-
-delete database.profiles[activeProfile];
-
-activeProfile=Object.keys(database.profiles)[0];
-database.active=activeProfile;
-state=database.profiles[activeProfile];
-
-saveGame();
-updateProfiles();
-render();
-}
-
-function toggleLanguage(){
-database.language=database.language==="en"?"zh":"en";
-saveGame();
-updateLanguage();
-render();
-}
-
-function updateLanguage(){
-document.documentElement.lang=database.language==="zh"?"zh-CN":"en";
-
-const label=document.getElementById("languageLabel");
-if(label)label.textContent=t("language");
-
-document.querySelectorAll("[data-i]").forEach(el=>{
-el.textContent=t(el.dataset.i);
-});
-
-document.querySelectorAll(".nav button").forEach(b=>{
-const key=b.dataset.tab;
-b.textContent={
-home:"🏡 "+t("home"),
-family:"👧 "+t("family"),
-missions:"🎒 "+t("missions"),
-explore:"🗺️ "+t("explore"),
-rewards:"🎁 "+t("rewards")
-}[key];
-});
-}
-
-/* =====================================
-   3. GAME DATA
-===================================== */
-
-const missions=[
-{
-id:1,emoji:"🔤",
-question:{en:"Which word means a happy feeling?",zh:"哪个英文单词代表快乐的感觉？"},
-answers:[{en:"Joy",zh:"快乐 Joy"},{en:"Cloud",zh:"云 Cloud"},{en:"Spoon",zh:"汤匙 Spoon"}],
-correct:0
-},
-{
-id:2,emoji:"🀄",
-question:{en:"Which Chinese character means BIG?",zh:"哪个中文字代表 Big（大）？"},
-answers:[{en:"小",zh:"小"},{en:"大",zh:"大"},{en:"山",zh:"山"}],
-correct:1
-},
-{
-id:3,emoji:"➕",
-question:{en:"What is 3 + 2?",zh:"3 + 2 等于多少？"},
-answers:[{en:"4",zh:"4"},{en:"5",zh:"5"},{en:"6",zh:"6"}],
-correct:1
-},
-{
-id:4,emoji:"🌺",
-question:{en:"What does 'Terima kasih' mean?",zh:"马来语 Terima kasih 是什么意思？"},
-answers:[{en:"Good morning",zh:"早安"},{en:"Thank you",zh:"谢谢"},{en:"Goodbye",zh:"再见"}],
-correct:1
-},
-{
-id:5,emoji:"🌍",
-question:{en:"Which country is Singapore's neighbour across the Johor Strait?",zh:"柔佛海峡对岸的邻近地区属于哪个国家？"},
-answers:[{en:"Malaysia",zh:"马来西亚"},{en:"Japan",zh:"日本"},{en:"Australia",zh:"澳大利亚"}],
-correct:0
-}
+const locations=[
+ {name:'My Home',zh:'我的家',x:0,z:8,desc:'Your own family home.'},
+ {name:'HDB Neighbourhood',zh:'组屋社区',x:10,z:0,desc:'Explore the playground and local shops.'},
+ {name:'MRT Station',zh:'地铁站',x:-12,z:-5,desc:'Your gateway to Singapore.'},
+ {name:'Marina Bay Sands',zh:'滨海湾金沙',x:35,z:-20,desc:'A famous Singapore skyline landmark.'},
+ {name:'Gardens by the Bay',zh:'滨海湾花园',x:48,z:-5,desc:'Explore the Supertrees and gardens.'},
+ {name:'Jewel Changi',zh:'星耀樟宜',x:30,z:25,desc:'Discover the indoor waterfall.'},
+ {name:'Bugis & Haji Lane',zh:'武吉士与哈芝巷',x:-32,z:12,desc:'Colourful streets, shops and cafes.'},
+ {name:'Sentosa',zh:'圣淘沙',x:-45,z:-25,desc:'A sunny island adventure.'},
+ {name:'Woodlands North',zh:'兀兰北',x:-48,z:35,desc:'The Singapore side of the RTS connection.'},
+ {name:'Bukit Chagar',zh:'武吉查卡',x:65,z:40,desc:'The Johor Bahru side of the RTS connection.'},
+ {name:'JB City Square',zh:'新山城中城',x:80,z:25,desc:'Shopping and city life in Johor.'},
+ {name:'LEGOLAND Malaysia',zh:'马来西亚乐高乐园',x:95,z:55,desc:'A playful theme park adventure.'}
 ];
 
-const places=[
-{
-id:"sg",emoji:"🦁",name:"Marina Bay & Merlion",
-zh:"滨海湾与鱼尾狮",
-desc:"See the Merlion and the beautiful city skyline.",
-zhDesc:"欣赏鱼尾狮和美丽的滨海城市天际线。"
-},
-{
-id:"sg",emoji:"🌳",name:"Gardens by the Bay",
-zh:"滨海湾花园",
-desc:"Explore the famous Supertrees and gardens.",
-zhDesc:"探索著名的超级树和美丽花园。"
-},
-{
-id:"sg",emoji:"💧",name:"Jewel Changi Airport",
-zh:"星耀樟宜机场",
-desc:"Discover the spectacular indoor waterfall.",
-zhDesc:"欣赏令人惊叹的室内瀑布。"
-},
-{
-id:"sg",emoji:"🏖️",name:"Sentosa Island",
-zh:"圣淘沙岛",
-desc:"Enjoy beaches and family attractions.",
-zhDesc:"享受海滩和适合全家的游乐景点。"
-},
-{
-id:"sg",emoji:"🦧",name:"Singapore Zoo",
-zh:"新加坡动物园",
-desc:"Meet amazing animals and wildlife.",
-zhDesc:"认识各种有趣的动物。"
-},
-{
-id:"sg",emoji:"🎨",name:"Haji Lane & Bugis",
-zh:"哈芝巷与武吉士",
-desc:"Explore colourful streets and local culture.",
-zhDesc:"探索色彩缤纷的街道和本地文化。"
-},
-{
-id:"sg",emoji:"🏢",name:"HDB Neighbourhood",
-zh:"组屋邻里社区",
-desc:"Discover playgrounds, void decks and local shops.",
-zhDesc:"探索游乐场、组屋楼下空间和本地商店。"
-},
-{
-id:"sg",emoji:"🏮",name:"Chinatown",
-zh:"牛车水",
-desc:"Discover traditional streets and heritage.",
-zhDesc:"探索传统街道和文化遗产。"
-},
-{
-id:"jb",emoji:"🧱",name:"LEGOLAND Malaysia",
-zh:"马来西亚乐高乐园",
-desc:"Build, play and enjoy family attractions.",
-zhDesc:"动手搭建、玩乐和享受家庭景点。"
-},
-{
-id:"jb",emoji:"🏮",name:"Tan Hiok Nee Heritage Street",
-zh:"陈旭年文化街",
-desc:"Discover heritage shophouses and local stories.",
-zhDesc:"探索传统店屋和新山的历史故事。"
-},
-{
-id:"jb",emoji:"🕌",name:"Sultan Abu Bakar Mosque",
-zh:"苏丹阿布巴卡清真寺",
-desc:"Admire a famous historic landmark.",
-zhDesc:"欣赏著名的历史地标。"
-},
-{
-id:"jb",emoji:"⛵",name:"Danga Bay",
-zh:"丹绒达盖湾",
-desc:"Enjoy beautiful waterfront views.",
-zhDesc:"欣赏美丽的海滨景色。"
-},
-{
-id:"jb",emoji:"🛍️",name:"Mid Valley Southkey",
-zh:"Southkey Mid Valley",
-desc:"Explore shopping and family entertainment.",
-zhDesc:"探索购物中心和家庭娱乐。"
-},
-{
-id:"jb",emoji:"🌊",name:"Desaru Coast",
-zh:"迪沙鲁海岸",
-desc:"Discover beaches and coastal adventures.",
-zhDesc:"探索海滩和海岸冒险。"
-},
-{
-id:"jb",emoji:"🏙️",name:"Johor Bahru City Square",
-zh:"新山城市广场",
-desc:"Explore the city centre and local shops.",
-zhDesc:"探索市中心和本地商店。"
-},
-{
-id:"jb",emoji:"🥭",name:"Local Markets",
-zh:"本地市集",
-desc:"Discover local food and everyday life.",
-zhDesc:"探索本地美食和日常生活。"
+/* ---------------- FURNITURE ---------------- */
+
+const furnitureObjects=[];
+function addFurniture(type,x,z){
+ const group=new THREE.Group();
+ if(type==='Sofa'){
+  box(group,0,.4,0,2.2,.65,.9,material(0xf29cba));
+  box(group,0,.85,-.35,2.2,.9,.2,material(0xe47ca4));
+ }else if(type==='Bed'){
+  box(group,0,.35,0,2.5,.35,3,material(0xb5c9f4));
+  box(group,0,.62,1,2.3,.2,.8,white);
+ }else if(type==='Table'){
+  box(group,0,1,0,2,.2,1.2,wood);
+  for(const a of [-.8,.8])for(const b of [-.4,.4])box(group,a,.5,b,.12,1,.12,wood);
+ }else{
+  box(group,0,1,0,.5,2,.5,blue);
+  const crown=new THREE.Mesh(new THREE.SphereGeometry(.8,12,10),material(0x76bc79));
+  crown.position.y=2.3;group.add(crown);
+ }
+ group.position.set(x,0,z);scene.add(group);
+ furnitureObjects.push(group);
+ furniture.push({type,x,z});
+ furnitureCount++;save();
 }
+for(const f of furniture){addFurniture(f.type,f.x,f.z);}
+
+/* ---------------- MOVEMENT ---------------- */
+
+let keys={},yaw=0,pitch=.22,vertical=0,onGround=true;
+let joy={x:0,y:0};
+const speed=7;
+
+function jump(){
+ if(onGround){vertical=8;onGround=false;}
+}
+window.jump=jump;
+
+window.addEventListener('keydown',e=>{
+ keys[e.code]=true;
+ if(e.code==='Space')jump();
+});
+window.addEventListener('keyup',e=>keys[e.code]=false);
+
+let dragging=false,lastX=0,lastY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button===2){
+  dragging=true;lastX=e.clientX;lastY=e.clientY;
+ }
+});
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{
+ if(dragging){
+  yaw-=(e.clientX-lastX)*.006;
+  pitch=THREE.MathUtils.clamp(pitch+(e.clientY-lastY)*.003,-.15,.8);
+  lastX=e.clientX;lastY=e.clientY;
+ }
+});
+renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
+
+const joystick=document.getElementById('joystick');
+const stick=document.getElementById('stick');
+let joyActive=false;
+joystick.addEventListener('pointerdown',e=>{
+ joyActive=true;joystick.setPointerCapture(e.pointerId);updateJoy(e);
+});
+joystick.addEventListener('pointermove',e=>{if(joyActive)updateJoy(e)});
+joystick.addEventListener('pointerup',()=>{
+ joyActive=false;joy={x:0,y:0};stick.style.left='31px';stick.style.top='31px';
+});
+function updateJoy(e){
+ const r=joystick.getBoundingClientRect();
+ let x=e.clientX-(r.left+r.width/2);
+ let y=e.clientY-(r.top+r.height/2);
+ const length=Math.hypot(x,y),max=35;
+ if(length>max){x=x/length*max;y=y/length*max;}
+ joy={x:x/max,y:y/max};
+ stick.style.left=31+x+'px';stick.style.top=31+y+'px';
+}
+
+function move(dt){
+ const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joy.y;
+ const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x;
+ const v=new THREE.Vector3(side,0,-forward);
+ if(v.length()>1)v.normalize();
+ v.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);
+ player.position.addScaledVector(v,speed*dt);
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-115,115);
+ player.position.z=THREE.MathUtils.clamp(player.position.z,-95,95);
+
+ if(v.length()>.05){
+  player.rotation.y=Math.atan2(v.x,v.z);
+  body.position.y=1.05+Math.sin(performance.now()*.014)*.035;
+ }else{body.position.y=1.05;}
+
+ if(!onGround){
+  player.position.y+=vertical*dt;
+  vertical-=20*dt;
+  if(player.position.y<=0){player.position.y=0;vertical=0;onGround=true;}
+ }
+}
+function updateCamera(dt){
+ const target=new THREE.Vector3(player.position.x,player.position.y+1.2,player.position.z);
+ const distance=9;
+ const desired=new THREE.Vector3(
+  target.x+Math.sin(yaw)*distance*Math.cos(pitch),
+  target.y+3+Math.sin(pitch)*distance,
+  target.z+Math.cos(yaw)*distance*Math.cos(pitch)
+ );
+ camera.position.lerp(desired,1-Math.pow(.001,dt));
+ camera.lookAt(target);
+}
+
+/* ---------------- MODALS ---------------- */
+
+const dialog=document.getElementById('dialog');
+const body=document.getElementById('dialogBody');
+function show(title,html){
+ document.getElementById('dialogTitle').textContent=title;
+ body.innerHTML=html;dialog.classList.add('open');
+}
+window.closePanel=()=>dialog.classList.remove('open');
+window.outsideClose=e=>{if(e.target===dialog)closePanel();};
+window.openPanel=openPanel;
+
+function openPanel(type,location){
+ if(type==='map'){
+  show('🗺️ '+tr('map'),`
+   <p>Choose a destination in Singapore or Johor.</p>
+   ${locations.map((l,i)=>`<div class="option"><span>${lang==='zh'?l.zh:l.name}</span><button onclick="selectDestination(${i})">Go</button></div>`).join('')}
+  `);
+ }
+ if(type==='travel'){
+  show('🚆 '+tr('travel'),`
+   <p>Choose your destination and travel by a virtual journey.</p>
+   ${locations.filter(l=>l.name!=='My Home').map(l=>`
+    <div class="option"><span>${lang==='zh'?l.zh:l.name}</span><button onclick="travelTo('${l.name}')">Choose</button></div>
+   `).join('')}
+   <p>Bus, MRT and RTS ride animations will be added in a future transport upgrade.</p>
+  `);
+ }
+ if(type==='house'){
+  show('🏡 '+tr('home'),`
+   <p>Welcome home! You have decorated your home with ${furnitureCount} items.</p>
+   <button onclick="openPanel('build')">🛠️ Decorate my home</button>
+   <button onclick="goHome();closePanel()">Return home</button>
+  `);
+ }
+ if(type==='build'){
+  show('🛠️ '+tr('build'),`
+   <p>Choose furniture to add to your home.</p>
+   ${['Sofa','Bed','Table','Plant'].map(t=>`
+    <div class="option"><span>${t}</span><button onclick="placeFurniture('${t}')">Place</button></div>
+   `).join('')}
+   <p>Furniture is placed near your character. More precise placement and rotation will be added later.</p>
+  `);
+ }
+ if(type==='card'){
+  show('💳 '+tr('card'),`
+   <p>Design your own travel card.</p>
+   <label>Card name</label>
+   <input id="cardInput" maxlength="24" value="${escapeHTML(cardName)}">
+   <label>Card colour</label>
+   <input id="cardColour" type="color" value="${cardColour}">
+   <div id="cardPreview" style="padding:20px;border-radius:16px;background:${cardColour};margin:10px 0;font-weight:bold">
+    💳 ${escapeHTML(cardName)}<br><small>WOOHOOOO! TRAVEL PASS</small>
+   </div>
+   <button onclick="saveCard()">Save my card</button>
+   <p>Credits: ${balance}</p>
+   <button onclick="topUp()">＋ Add 50 game credits</button>
+  `);
+ }
+ if(type==='daily'){
+  const streak=daily.streak||0;
+  const claimed=daily.lastClaim===today();
+  const rewards=[10,15,20,25,30,40,100];
+  show('🎁 '+tr('daily'),`
+   <p>Come back every day to collect your gifts!</p>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
+    ${rewards.map((r,i)=>`
+     <div style="background:#fff0f6;border-radius:13px;padding:10px 3px;text-align:center">
+      <div style="font-size:22px">🎁</div>
+      <b>Day ${i+1}</b><br>⭐ ${r}
+      ${i<streak?'<br><small>✓</small>':''}
+     </div>
+    `).join('')}
+   </div>
+   <p>Current streak: ${streak}/7 days</p>
+   <button ${claimed?'disabled':''} onclick="claimDaily()">${claimed?tr('claimed'):tr('collect')}</button>
+  `);
+ }
+ if(type==='games'){
+  show('🎮 '+tr('games'),`
+   <p>Choose a game and earn rewards!</p>
+   <div class="option"><span>🧠 Memory Match</span><button onclick="startMemory()">Play</button></div>
+   <div class="option"><span>🌏 Explorer Quiz</span><button onclick="playQuiz()">Play</button></div>
+   <div class="option"><span>⭐ Catch the Stars</span><button onclick="startCatch()">Play</button></div>
+  `);
+ }
+ if(type==='location'){
+  show('📍 '+(lang==='zh'?location.zh:location.name),`
+   <p>${location.desc}</p>
+   <p>Explore this location to collect stars.</p>
+   <button onclick="travelTo('${location.name}')">Travel here</button>
+  `);
+ }
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---------------- DESTINATIONS ---------------- */
+
+window.selectDestination=i=>travelTo(locations[i].name);
+window.travelTo=name=>{
+ const l=locations.find(x=>x.name===name);
+ if(!l)return;
+ const crossBorder=['Bukit Chagar','JB City Square','LEGOLAND Malaysia'].includes(name);
+ const cost=crossBorder?20:8;
+ if(balance<cost){toast('Not enough travel credits!');return;}
+ balance-=cost;
+ player.position.set(l.x+3,0,l.z+3);
+ if(!visited.has(name)){visited.add(name);stars+=10;}
+ else{stars+=2;}
+ updateStats();save();closePanel();
+ toast('Welcome to '+name+'! ⭐');
+};
+window.goHome=()=>{
+ player.position.set(0,0,8);toast('Welcome home!');
+};
+window.interact=()=>{
+ let closest=null,dist=Infinity;
+ for(const l of locations){
+  const d=Math.hypot(player.position.x-l.x,player.position.z-l.z);
+  if(d<dist){dist=d;closest=l;}
+ }
+ if(dist<13){
+  if(!visited.has(closest.name)){
+   visited.add(closest.name);stars+=10;updateStats();save();
+   toast('New place discovered! +10 stars');
+  }
+  openPanel('location',closest);
+ }else{
+  toast('Walk closer to a building or landmark!');
+ }
+};
+
+/* ---------------- FURNITURE ACTIONS ---------------- */
+
+window.placeFurniture=type=>{
+ const x=player.position.x+2;
+ const z=player.position.z+2;
+ addFurniture(type,x,z);
+ closePanel();toast(type+' added to your home!');
+};
+window.saveCard=()=>{
+ cardName=document.getElementById('cardInput').value.trim()||'My WOOHOOOO Card';
+ cardColour=document.getElementById('cardColour').value;
+ save();openPanel('card');toast('Your card has been saved!');
+};
+window.topUp=()=>{
+ balance+=50;updateStats();save();openPanel('card');
+ toast('50 game credits added!');
+};
+
+/* ---------------- DAILY REWARDS ---------------- */
+
+window.claimDaily=()=>{
+ const t=today();
+ if(daily.lastClaim===t){toast('You have already collected today!');return;}
+ const y=new Date();y.setDate(y.getDate()-1);
+ const yesterday=y.toLocaleDateString('en-CA');
+ daily.streak=daily.lastClaim===yesterday?Math.min((daily.streak||0)+1,7):1;
+ daily.lastClaim=t;
+ const rewards=[10,15,20,25,30,40,100];
+ const prize=rewards[daily.streak-1];
+ stars+=prize;balance+=10;
+ updateStats();save();
+ openPanel('daily');
+ toast('Daily gift collected! +'+prize+' stars and 10 credits!');
+};
+
+/* ---------------- MEMORY GAME ---------------- */
+
+let memoryCards=[],memoryFirst=null,memoryMatches=0,memoryLock=false;
+window.startMemory=()=>{
+ memoryCards=['🐼','🐱','🐸','🐰','🦊','🐻','🐼','🐱','🐸','🐰','🦊','🐻'];
+ memoryCards.sort(()=>Math.random()-.5);
+ memoryFirst=null;memoryMatches=0;memoryLock=false;
+ show('🧠 Memory Match',`
+  <p>Find all six matching pairs!</p>
+  <div id="memoryGrid">
+   ${memoryCards.map((v,i)=>`<button class="memoryCard" id="mc${i}" onclick="flipMemory(${i})">❔</button>`).join('')}
+  </div>
+  <p id="memoryStatus">Find the matching pairs.</p>
+ `);
+};
+window.flipMemory=i=>{
+ if(memoryLock)return;
+ const b=document.getElementById('mc'+i);
+ if(!b||b.dataset.done||b.dataset.open)return;
+ b.textContent=memoryCards[i];b.dataset.open='1';
+ if(memoryFirst===null){memoryFirst=i;return;}
+ const first=memoryFirst;memoryFirst=null;
+ const firstButton=document.getElementById('mc'+first);
+ if(memoryCards[first]===memoryCards[i]){
+  firstButton.dataset.done='1';b.dataset.done='1';
+  firstButton.disabled=true;b.disabled=true;
+  memoryMatches++;
+  if(memoryMatches===6){
+   stars+=25;balance+=10;updateStats();save();
+   document.getElementById('memoryStatus').textContent='🏆 You won! +25 stars and 10 credits!';
+  }
+ }else{
+  memoryLock=true;
+  setTimeout(()=>{
+   firstButton.textContent='❔';b.textContent='❔';
+   delete firstButton.dataset.open;delete b.dataset.open;
+   memoryLock=false;
+  },700);
+ }
+};
+
+/* ---------------- EXPLORER QUIZ ---------------- */
+
+const questions=[
+ {q:'Which landmark has a famous rooftop infinity pool?',a:['Marina Bay Sands','Jewel Changi','Sentosa'],c:0},
+ {q:'Where can you find the indoor waterfall?',a:['Bugis','Jewel Changi','Woodlands'],c:1},
+ {q:'Bukit Chagar is in which city?',a:['Singapore','Johor Bahru','Kuala Lumpur'],c:1},
+ {q:'Which connection links Woodlands North and Bukit Chagar?',a:['RTS Link','Sentosa Express','LRT'],c:0},
+ {q:'Which attraction is famous for its Supertrees?',a:['Gardens by the Bay','Jewel Changi','LEGOLAND'],c:0}
 ];
+window.playQuiz=()=>{
+ const q=questions[Math.floor(Math.random()*questions.length)];
+ show('🌏 Explorer Quiz',`
+  <p>${q.q}</p>
+  ${q.a.map((a,i)=>`<div class="option"><span>${a}</span><button onclick="answerQuiz(${i},${q.c})">Choose</button></div>`).join('')}
+ `);
+};
+window.answerQuiz=(answer,correct)=>{
+ if(answer===correct){
+  stars+=15;balance+=5;updateStats();save();
+  show('🎉 Correct!',`
+   <p>Well done! You earned 15 stars and 5 credits.</p>
+   <button onclick="playQuiz()">Another question</button>
+   <button onclick="closePanel()">Finish</button>
+  `);
+ }else{
+  show('😊 Almost!',`
+   <p>Not quite. Have another try!</p>
+   <button onclick="playQuiz()">Try another question</button>
+  `);
+ }
+};
 
-/* =====================================
-   4. GAME ACTIONS
-===================================== */
+/* ---------------- CATCH THE STARS ---------------- */
 
-function go(tab){
-currentTab=tab;
-render();
+let catchTimer=null,catchScore=0,catchTime=20;
+window.startCatch=()=>{
+ clearInterval(catchTimer);catchScore=0;catchTime=20;
+ show('⭐ Catch the Stars',`
+  <p>Tap the stars as quickly as you can before time runs out!</p>
+  <h2 id="catchTime">20</h2>
+  <div id="catchArea" style="height:180px;background:#dff4ff;border-radius:18px;position:relative;overflow:hidden">
+   <button id="catchStar" style="position:absolute;left:40%;top:35%;font-size:28px;background:transparent;box-shadow:none" onclick="catchOne()">⭐</button>
+  </div>
+  <p>Score: <b id="catchScore">0</b></p>
+ `);
+ catchTimer=setInterval(()=>{
+  catchTime--;
+  const el=document.getElementById('catchTime');
+  if(el)el.textContent=catchTime;
+  if(catchTime<=0){
+   clearInterval(catchTimer);
+   const reward=catchScore>=12?25:catchScore>=6?15:5;
+   stars+=reward;balance+=5;updateStats();save();
+   show('🏆 Time is up!',`
+    <p>You caught ${catchScore} stars!</p>
+    <p>You earned ${reward} stars and 5 credits.</p>
+    <button onclick="startCatch()">Play again</button>
+    <button onclick="closePanel()">Finish</button>
+   `);
+  }
+ },1000);
+};
+window.catchOne=()=>{
+ catchScore++;
+ const score=document.getElementById('catchScore');
+ const star=document.getElementById('catchStar');
+ const area=document.getElementById('catchArea');
+ if(score)score.textContent=catchScore;
+ if(star&&area){
+  star.style.left=Math.random()*80+'%';
+  star.style.top=Math.random()*70+'%';
+ }
+};
+
+/* ---------------- LANGUAGE SWITCH ---------------- */
+
+window.toggleLanguage=()=>{
+ lang=lang==='en'?'zh':'en';
+ document.getElementById('language').textContent=lang==='en'?'中文':'English';
+ document.getElementById('hint').textContent=tr('welcome');
+ save();
+};
+
+/* ---------------- RENDER LOOP ---------------- */
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.05);
+ move(dt);updateCamera(dt);
+ renderer.render(scene,camera);
 }
+const clock=new THREE.Clock();
+updateStats();
+animate();
 
-function changeCharacter(type,value){
-state[type]=value;
-saveGame();
-render();
-}
-
-function changeName(){
-const input=document.getElementById("characterName");
-if(input && input.value.trim()){
-state.name=input.value.trim();
-saveGame();
-render();
-}
-}
-
-function addFurniture(item){
-if(!state.furniture.includes(item)){
-state.furniture.push(item);
-saveGame();
-render();
-}
-}
-
-function removeFurniture(index){
-state.furniture.splice(index,1);
-saveGame();
-render();
-}
-
-function answerMission(id,index){
-const m=missions.find(x=>x.id===id);
-if(!m)return;
-
-if(index===m.correct){
-if(!state.done.includes(id)){
-state.done.push(id);
-state.stars++;
-saveGame();
-alert(t("correct"));
-render();
-}else{
-alert(t("completed"));
-}
-}else{
-alert(t("wrong"));
-}
-}
-
-function visitPlace(index){
-if(state.done.length<3){
-alert(t("locked"));
-return;
-}
-
-const p=places[index];
-
-if(!state.visits.includes(index)){
-state.visits.push(index);
-state.stars+=2;
-}
-
-selectedDestination=index;
-saveGame();
-render();
-}
-
-function startRTS(){
-state.visits.push("RTS");
-if(!state.done.includes("RTS")){
-state.done.push("RTS");
-state.stars+=5;
-}
-saveGame();
-render();
-}
-
-/* =====================================
-   5. RENDER GAME
-===================================== */
-
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[c]));
-}
-
-function render(){
-saveGame();
-updateProfiles();
-updateLanguage();
-
-document.getElementById("starCount").textContent=state.stars;
-
-document.querySelectorAll(".nav button").forEach(b=>{
-b.classList.toggle("active",b.dataset.tab===currentTab);
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
 });
-
-const c=document.getElementById("content");
-
-if(currentTab==="home"){
-c.innerHTML=`
-<section class="hero">
-<div>
-<span class="pill">✨ WOOHOOOO! 4.0</span>
-<h1>${t("welcome")}</h1>
-<p>${t("welcomeSub")}</p>
-<h2>👋 ${escapeHTML(state.name)}!</h2>
-<button class="primary" onclick="go('family')">${t("create")} ✨</button>
-<button class="secondary" onclick="go('explore')">${t("start")} 🗺️</button>
-<div class="small muted">${t("progress")}: ${state.done.length}/${missions.length}</div>
-<div class="progress">
-<span style="width:${state.done.length/missions.length*100}%"></span>
-</div>
-</div>
-<div class="hero-art">👧🏻👦🏻👧🏼</div>
-</section>
-
-<div class="grid">
-<div class="feature">
-<div class="emoji">🏡</div>
-<h2>${t("homeTitle")}</h2>
-<p class="small muted">${t("roomEmpty")}</p>
-<button class="secondary" onclick="go('family')">${t("family")}</button>
-</div>
-
-<div class="feature">
-<div class="emoji">🎒</div>
-<h2>${t("missionsTitle")}</h2>
-<p class="small muted">${t("missionsSub")}</p>
-<button class="secondary" onclick="go('missions')">${t("missions")}</button>
-</div>
-
-<div class="feature">
-<div class="emoji">🗺️</div>
-<h2>${t("exploreTitle")}</h2>
-<p class="small muted">${t("exploreSub")}</p>
-<button class="secondary" onclick="go('explore')">${t("explore")}</button>
-</div>
-</div>
-
-<div class="banner">
-<h2>🇸🇬 ${t("singapore")}</h2>
-<p>${t("singaporeDesc")}</p>
-<button class="mint" onclick="go('explore')">${t("start")} →</button>
-</div>
-
-<div class="banner jb">
-<h2>🇲🇾 ${t("johor")}</h2>
-<p>${t("johorDesc")}</p>
-<button class="secondary" onclick="go('explore')">${t("start")} →</button>
-</div>
-
-<div class="rts">
-<h2>🚆 ${t("rtsTitle")}</h2>
-<p>${t("rtsDesc")}</p>
-<button class="mint" onclick="startRTS()">${t("rtsStart")}</button>
-</div>
-`;
-}
-
-if(currentTab==="family"){
-c.innerHTML=`
-<h1>${t("familyTitle")} 🏡</h1>
-
-<div class="grid">
-<div class="card">
-<div class="character">${state.skin}${state.hair}</div>
-<h2 style="text-align:center">${escapeHTML(state.name)}</h2>
-
-<label>${t("characterName")}</label>
-<input type="text" id="characterName" maxlength="20"
-value="${escapeHTML(state.name)}">
-
-<button class="primary" onclick="changeName()">${t("save")}</button>
-
-<h2>${t("look")}</h2>
-${["👧🏻","👦🏻","👧🏼","👦🏽","👩🏻","🧑🏻","🐻","🐰"].map(x=>
-`<button class="option ${state.skin===x?"selected":""}"
-onclick="changeCharacter('skin','${x}')">${x}</button>`
-).join("")}
-
-<h2>${t("hair")}</h2>
-${["🎀","💇","🧢","🌸","✨","👑"].map(x=>
-`<button class="option ${state.hair===x?"selected":""}"
-onclick="changeCharacter('hair','${x}')">${x}</button>`
-).join("")}
-
-<h2>${t("clothes")}</h2>
-${["👗","🧥","👕","🩱","🥻","🧚"].map(x=>
-`<button class="option ${state.outfit===x?"selected":""}"
-onclick="changeCharacter('outfit','${x}')">${x}</button>`
-).join("")}
-</div>
-
-<div class="card">
-<h2>${t("room")}</h2>
-<div class="scene">🏡🪴🧸</div>
-<h2>${t("furniture")}</h2>
-${["🛏️","🛋️","🪴","🧸","📚","🖼️","🪞","💡","🎹","🧺"].map(x=>
-`<button class="option" onclick="addFurniture('${x}')">${x}</button>`
-).join("")}
-
-<div style="margin-top:15px">
-${state.furniture.map((x,i)=>
-`<button class="pill" onclick="removeFurniture(${i})">${x} ×</button>`
-).join("")}
-</div>
-<p class="small muted">${t("saveStatus")}</p>
-</div>
-</div>
-
-<div class="card" style="margin-top:16px">
-<h2>👥 ${t("player")}: ${escapeHTML(state.name)}</h2>
-<button class="secondary" onclick="deleteProfile()">🗑️ ${t("deleteButton")}</button>
-</div>
-`;
-}
-
-if(currentTab==="missions"){
-c.innerHTML=`
-<h1>${t("missionsTitle")} 🎒</h1>
-<p>${t("missionsSub")}</p>
-<div class="grid">
-${missions.map(m=>{
-const done=state.done.includes(m.id);
-return `
-<div class="card">
-<div class="emoji">${m.emoji}</div>
-<h2>${database.language==="en"?"Mission":"任务"} ${m.id}</h2>
-<p>${m.question[database.language]}</p>
-${done?`
-<div class="pill">⭐ ${t("completed")}</div>
-`:m.answers.map((a,i)=>
-`<button class="option" style="display:block;width:100%;text-align:left"
-onclick="answerMission(${m.id},${i})">${a[database.language]}</button>`
-).join("")}
-</div>`;
-}).join("")}
-</div>
-
-<div class="notice">
-⭐ ${t("progress")}: ${state.done.filter(x=>typeof x==="number").length}/${missions.length}
-<div class="progress">
-<span style="width:${state.done.filter(x=>typeof x==="number").length/missions.length*100}%"></span>
-</div>
-</div>
-`;
-}
-
-if(currentTab==="explore"){
-const unlocked=state.done.filter(x=>typeof x==="number").length>=3;
-
-const filtered=places.map((p,i)=>({...p,index:i}));
-
-c.innerHTML=`
-<h1>${t("exploreTitle")} 🗺️</h1>
-<p>${t("exploreSub")}</p>
-
-<div class="banner">
-<h2>🇸🇬 ${t("singapore")}</h2>
-<p>${t("singaporeDesc")}</p>
-</div>
-
-<div class="grid">
-${filtered.filter(p=>p.id==="sg").map(p=>placeCard(p,unlocked)).join("")}
-</div>
-
-<div class="banner jb">
-<h2>🇲🇾 ${t("johor")}</h2>
-<p>${t("johorDesc")}</p>
-</div>
-
-<div class="grid">
-${filtered.filter(p=>p.id==="jb").map(p=>placeCard(p,unlocked)).join("")}
-</div>
-
-<div class="rts">
-<span class="pill">🚆 CROSS-BORDER ADVENTURE</span>
-<h2>${t("rtsTitle")}</h2>
-<p>${t("rtsDesc")}</p>
-
-<div class="stations">
-<div class="station">🇸🇬 Woodlands North<br>兀兰北</div>
-<div class="track"></div>
-<div class="station">🇲🇾 Bukit Chagar<br>武吉查卡</div>
-</div>
-
-<p class="small">${t("rtsFact")}</p>
-<button class="mint" onclick="startRTS()">${t("rtsStart")}</button>
-</div>
-
-${selectedDestination!==null?`
-<div class="card" id="destinationDetail">
-<h2>${places[selectedDestination].emoji} ${database.language==="en"?places[selectedDestination].name:places[selectedDestination].zh}</h2>
-<p>${database.language==="en"?places[selectedDestination].desc:places[selectedDestination].zhDesc}</p>
-<p>${places[selectedDestination].id==="sg"?t("sgFact"):t("jbFact")}</p>
-<span class="pill">⭐ +2</span>
-</div>`:""}
-
-<div class="notice">${unlocked?"⭐ "+t("saveStatus"): "🔒 "+t("locked")}</div>
-`;
-}
-
-if(currentTab==="rewards"){
-c.innerHTML=`
-<h1>${t("rewardsTitle")} 🎁</h1>
-<div class="card">
-<div class="emoji">⭐</div>
-<h2>${state.stars} ${t("stars")}</h2>
-<p>${t("progress")}: ${state.done.filter(x=>typeof x==="number").length}/${missions.length}</p>
-<div class="progress">
-<span style="width:${Math.min(100,state.stars/30*100)}%"></span>
-</div>
-</div>
-
-<div class="grid" style="margin-top:16px">
-<div class="card">
-<div class="emoji">🎀</div>
-<h2>${database.language==="en"?"Fashion collection":"时尚收藏"}</h2>
-<p>${state.outfit}</p>
-</div>
-<div class="card">
-<div class="emoji">🏡</div>
-<h2>${database.language==="en"?"Home collection":"家园收藏"}</h2>
-<p>${state.furniture.length} ${database.language==="en"?"decorations":"件装饰品"}</p>
-</div>
-<div class="card">
-<div class="emoji">🗺️</div>
-<h2>${database.language==="en"?"Travel stamps":"旅行印章"}</h2>
-<p>${state.visits.length} ${database.language==="en"?"adventures":"次冒险"}</p>
-</div>
-</div>
-`;
-}
-}
-
-function placeCard(p,unlocked){
-const title=database.language==="en"?p.name:p.zh;
-const desc=database.language==="en"?p.desc:p.zhDesc;
-const visited=state.visits.includes(p.index);
-
-return `
-<div class="card">
-<div class="place-art ${p.id==="jb"?"jb":""}">${p.emoji}</div>
-<span class="pill">${p.id==="sg"?"🇸🇬 Singapore":"🇲🇾 Johor"}</span>
-<h2>${title}</h2>
-<p class="small muted">${desc}</p>
-<button class="secondary" ${unlocked?"":"disabled"}
-onclick="visitPlace(${p.index})">
-${visited?"⭐ "+t("completed"):t("visit")}
-</button>
-</div>`;
-}
-
-/* =====================================
-   6. AUTO SAVE
-===================================== */
-
-window.addEventListener("beforeunload",saveGame);
-
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden)saveGame();
-});
-
-window.addEventListener("storage",()=>{
-// Do not silently overwrite a different browser tab's saved data.
-});
-
-/* =====================================
-   7. START GAME
-===================================== */
-
-updateProfiles();
-updateLanguage();
-render();
-
+save();
 </script>
 </body>
 </html>
